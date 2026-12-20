@@ -78,7 +78,7 @@ export class World {
     S.add(makePond());
 
     const great = makeTree({ seed: 1111, height: 19, depth: 5, spread: 1.45, flowers: 16, puffScale: 2.1 });
-    great.group.position.set(0, 0, -34);
+    great.group.position.set(0, 0, -42); // its canopy reaches ~21 units forward: keep it clear of both gates
     S.add(great.group);
     great.group.updateMatrixWorld(true);
     const spawn = great.canopy
@@ -87,7 +87,8 @@ export class World {
 
     // side trees along the path
     const sideSpots: [number, number, number, number][] = [
-      [-7.5, -8, 7, 21], [8, -10, 7.5, 22], [-10, -18, 9, 23], [11.5, -24, 9, 24], [-13, -30, 10, 25], [15, -36, 11, 26],
+      // kept clear of the torii's silhouette from the play camera, so the whole gate stays in view
+      [-10.5, -7, 7, 21], [11, -9, 7.5, 22], [-13.5, -18, 9, 23], [14, -24, 9, 24], [-15, -31, 10, 25], [16, -37, 11, 26],
       [-20, -14, 9, 27], [21, -18, 10, 28],
     ];
     for (const [x, z, hgt, seed] of sideSpots) {
@@ -101,7 +102,7 @@ export class World {
     gate.position.set(0, 0, -15);
     S.add(gate);
     const gate2 = makeGate(0.7);
-    gate2.position.set(0, 0, -24);
+    gate2.position.set(0, 0, -19.5);
     S.add(gate2);
 
     const lights: THREE.Vector3[] = [];

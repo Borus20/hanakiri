@@ -770,8 +770,8 @@ function afterMistake(lost: boolean): void {
 }
 
 /** Test one stroke segment (CSS px) against everything due. */
-/** `hover`: a mouse moving without a pressed button. It slices spirits, but sacred lanterns are only
- *  harmed by a deliberate (pressed) stroke, so simply moving the mouse around is never punished. */
+/** `hover`: a mouse stroke, pressed or not. A mouse slices spirits just by moving, so it never breaks
+ *  sacred lanterns: moving it around, with or without a button held, is never punished. */
 function slashSegment(x0: number, y0: number, x1: number, y1: number, now: number, tap: boolean, hover = false): void {
   if (!run || state !== 'play') return;
   const night = run.night;
@@ -818,7 +818,7 @@ brushCanvas.addEventListener('pointerdown', (e) => {
   recent.push({ x: e.clientX, y: e.clientY, t: performance.now() / 1000 });
   brushCanvas.setPointerCapture(e.pointerId);
   brush.add(e.clientX, e.clientY, performance.now() / 1000);
-  slashSegment(e.clientX, e.clientY, e.clientX, e.clientY, gameNow(), true);
+  slashSegment(e.clientX, e.clientY, e.clientX, e.clientY, gameNow(), true, e.pointerType === 'mouse');
 });
 
 let hoverT = 0;
@@ -862,7 +862,7 @@ brushCanvas.addEventListener('pointermove', (e) => {
     recent.push({ x, y, t: pt });
     if (recent.length > 12) recent.shift();
     brush.add(x, y, pt);
-    slashSegment(lastX, lastY, x, y, now, false);
+    slashSegment(lastX, lastY, x, y, now, false, e.pointerType === 'mouse');
     const sp = Math.hypot(x - lastX, y - lastY);
     if (sp > 40 && pt - airT > 0.18) {
       airT = pt;
