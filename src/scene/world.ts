@@ -388,6 +388,8 @@ export class World {
           continue;
         }
         const dt = now - v.cutT;
+        // freeze where it was cut (the flight path keeps going toward the lens after the beat)
+        notePos(n, v.cutT, night, L, pos);
         v.root.position.copy(pos);
         for (const hf of [v.a, v.b]) {
           hf.group.position.set(hf.vel.x * dt * 0.9 / v.root.scale.x, (hf.vel.y * dt * 0.9 - 4 * dt * dt) / v.root.scale.x, 0);

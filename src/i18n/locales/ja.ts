@@ -26,7 +26,7 @@ export const ja: Dict = {
   copied: 'コピーしました！',
   record_pace: '記録ペース',
   fever: '花吹雪',
-  fever_x: '花吹雪 ×{x}',
+  fever_x: '全得点 ×{x}',
   regrow: '花びらがひとつ戻った',
   forgiven: '狐が今回は許してくれた',
   count_go: '斬！',

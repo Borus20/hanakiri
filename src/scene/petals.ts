@@ -176,6 +176,7 @@ export class Bursts {
       const sp = (opts.speed ?? 3) * (0.4 + Math.random() * 0.8);
       p.v.set(Math.random() - 0.5, Math.random() - 0.3 + (opts.up ?? 0.4), Math.random() - 0.5).normalize().multiplyScalar(sp);
       if (opts.dir) p.v.addScaledVector(opts.dir, sp * 0.8);
+      p.v.z *= 0.35; // keep bursts out of the lens: near the camera they blur into big blobs
       p.r.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
       p.w.set(Math.random() * 10 - 5, Math.random() * 10 - 5, Math.random() * 10 - 5);
       p.max = p.life = 0.8 + Math.random() * 0.9;
@@ -202,6 +203,7 @@ export class Bursts {
       p.v.y -= (p.ink ? 6 : 1.6) * dt;
       p.v.multiplyScalar(p.ink ? 0.99 : 0.965);
       p.p.addScaledVector(p.v, dt);
+      if (p.p.z > 4.6) { p.p.z = 4.6; p.v.z = Math.min(p.v.z, 0); }
       p.r.x += p.w.x * dt;
       p.r.y += p.w.y * dt;
       p.r.z += p.w.z * dt;

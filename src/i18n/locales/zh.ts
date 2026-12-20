@@ -26,7 +26,7 @@ export const zh: Dict = {
   copied: '已复制！',
   record_pace: '破纪录节奏',
   fever: '花吹雪',
-  fever_x: '花吹雪 ×{x}',
+  fever_x: '得分 ×{x}',
   regrow: '一片花瓣重新长出',
   forgiven: '狐狸原谅了这一次',
   count_go: '斩！',
