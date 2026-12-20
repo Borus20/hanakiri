@@ -298,7 +298,8 @@ export class Run {
     const row = this.stats.map((s) => rating(this.accuracy(s), s.failed)).join('');
     const pad = this.mode === 'daily' ? '▫️'.repeat(Math.max(0, DAILY_NIGHTS - this.stats.length)) : '';
     const t = this.totals();
-    const perf = t.total ? Math.round((t.perfect / t.total) * 100) : 0;
+    const judged = t.perfect + t.great + t.good + t.miss + t.wrong;
+    const perf = judged ? Math.round((t.perfect / judged) * 100) : 0;
     return [head, row + pad, `✨ ${num(this.score)} · 🔥 ${t.maxCombo} · 🎯 ${perf}%${t.koi ? ` · 🎏${t.koi}` : ''}`, url].filter(Boolean).join('\n');
   }
 }

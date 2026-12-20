@@ -350,6 +350,8 @@ function nightCleared(): void {
   if (!run) return;
   state = 'clear';
   run.endNight();
+  shownScore = run.score;
+  if (hud) $('#h-score', hud).textContent = fmtNum(run.score);
   checkpoint(run.nightIndex, run.score);
   for (const k of newKinds) if (!save.seen.includes(k)) save.seen.push(k);
   if (run.nightIndex >= 1 && !save.tutorialDone && run.cur.perfect + run.cur.great + run.cur.good > 4) save.tutorialDone = true;
@@ -458,7 +460,8 @@ async function finishRun(): Promise<void> {
     near = L('near_progress', { pct, n: nightReached });
   }
   const title = daily ? L('daily_over', { n: r.day }) : r.over ? L('over_title') : L('night_clear', { n: nightReached });
-  const perfPct = tot.total ? Math.round((tot.perfect / tot.total) * 100) : 0;
+  const judged = tot.perfect + tot.great + tot.good + tot.miss + tot.wrong;
+  const perfPct = judged ? Math.round((tot.perfect / judged) * 100) : 0;
   const el = h(`<div class="screen over">
     <div class="panel glass-strong pop">
       ${isBest || dailyBetter ? `<div class="record-burst">${L(isBest ? 'new_record' : 'daily_best')}</div>` : ''}
@@ -932,11 +935,12 @@ function tickGame(now: number): void {
       if (n.state !== 'pending' && n.state !== 'cracked') continue;
       if (n.kind === 'lantern') continue;
       const tg = n.kind === 'koi' ? n.t : n.state === 'cracked' && n.t2 !== undefined ? n.t2 : n.t;
-      if (now >= tg - 0.012 && now <= tg + WINDOW.good) {
+      // judged at the exact target time so a throttled tab still plays perfectly
+      if (now >= tg - 0.012) {
         strokeId++;
         const pair = n.kind === 'twin' ? run.notes.find((x) => x.id === n.pair) : undefined;
-        doCut(n, now, n.dir ?? 0, strokeId);
-        if (pair && pair.state === 'pending') doCut(pair, now, 0, strokeId);
+        doCut(n, tg, n.dir ?? 0, strokeId);
+        if (pair && pair.state === 'pending') doCut(pair, tg, 0, strokeId);
       }
     }
   }
@@ -1034,4 +1038,4 @@ requestAnimationFrame((t0) => {
 });
 menu();
 
-if (DEV) (window as unknown as Record<string, unknown>).__hk = { get run() { return run; }, world, sfx, save, startRun, menu, get state() { return state; } };
+if (DEV) (window as unknown as Record<string, unknown>).__hk = { get run() { return run; }, world, sfx, save, startRun, menu, get state() { return state; }, fail() { if (!run) return; run.petals = 1; (run as unknown as { losePetal(): boolean }).losePetal(); afterMistake(true); } };

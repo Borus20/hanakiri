@@ -105,7 +105,7 @@ export function openBoard(dailyDay = 0): void {
     if (!list.isConnected) return;
     if (!rows) {
       const local = daily
-        ? save.dailies.filter((d) => d.num === day).map((d) => ({ name: save.nick || '—', score: d.score, night: DAILY_NIGHTS, mine: true }))
+        ? save.dailies.filter((d) => d.num === day).map((d) => ({ name: save.nick || '—', score: d.score, night: [...d.row].filter((c) => c !== '🥀' && c !== '▫' && c !== '\uFE0F').length, mine: true }))
         : save.runs.filter((r) => r.score > 0).map((r) => ({ name: r.name, score: r.score, night: r.night, mine: true }));
       list.innerHTML = `<p class="muted small">${L('lb_offline')}</p>${table(local)}`;
       return;
@@ -116,7 +116,7 @@ export function openBoard(dailyDay = 0): void {
     rows.length
       ? `<ol>${rows
           .map(
-            (r, i) => `<li class="${r.mine ? 'me' : ''} ${i < 3 ? `top${i + 1}` : ''}"><span class="pos">${i + 1}</span><span class="nm">${flag(r.country)} ${esc(r.name)}${r.mine ? ` <em>${L('lb_you')}</em>` : ''}</span><span class="sh">${L('night', { n: r.night })}</span><b class="mono">${fmtNum(r.score)}</b></li>`,
+            (r, i) => `<li class="${r.mine ? 'me' : ''} ${i < 3 ? `top${i + 1}` : ''}"><span class="pos">${i + 1}</span><span class="nm">${flag(r.country)} ${esc(r.name)}${r.mine ? ` <em>${L('lb_you')}</em>` : ''}</span><span class="sh">${daily ? `🎐 ${r.night}/${DAILY_NIGHTS}` : L('night', { n: r.night })}</span><b class="mono">${fmtNum(r.score)}</b></li>`,
           )
           .join('')}</ol>`
       : `<p class="muted">${L('lb_empty')}</p>`;

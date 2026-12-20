@@ -159,8 +159,8 @@ export class World {
     this.camera.fov = portrait ? 64 : 50;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    const maxPx = this.quality === 'high' ? 2.6e6 : this.quality === 'medium' ? 1.5e6 : 0.9e6;
-    let dpr = Math.min(window.devicePixelRatio || 1, this.quality === 'high' ? 2 : this.quality === 'medium' ? 1.5 : 1);
+    const maxPx = this.quality === 'high' ? 2.1e6 : this.quality === 'medium' ? 1.25e6 : 0.75e6;
+    let dpr = Math.min(window.devicePixelRatio || 1, this.quality === 'high' ? 1.75 : this.quality === 'medium' ? 1.35 : 1);
     if (w * h * dpr * dpr > maxPx) dpr = Math.sqrt(maxPx / (w * h));
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
@@ -402,7 +402,7 @@ export class World {
         continue;
       }
       v.root.position.copy(pos);
-      v.a.set(op, 0, 0);
+      v.a.set(op, n.state === 'cracked' ? 0.18 : 0, 0);
       v.tail.material.uniforms.uOpacity.value = op;
       v.a.group.rotation.z = Math.sin(now * 2 + n.id) * 0.08;
       // timing ring
