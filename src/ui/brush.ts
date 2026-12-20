@@ -79,7 +79,7 @@ export class Brush {
   }
 
   splat(x: number, y: number, r: number, color: string, now: number): void {
-    const drops = Array.from({ length: 9 }, () => ({ a: Math.random() * Math.PI * 2, d: 0.6 + Math.random() * 1.2, s: 0.08 + Math.random() * 0.22 }));
+    const drops = Array.from({ length: 9 }, () => ({ a: Math.random() * Math.PI * 2, d: 0.6 + Math.random() * 1.2, s: 0.04 + Math.random() * 0.1 }));
     this.splats.push({ x, y, t: now, r, color, drops });
     if (this.splats.length > 24) this.splats.shift();
   }
@@ -95,7 +95,7 @@ export class Brush {
     const g = this.g;
     const life = 0.16;
     this.trail = this.trail.filter((p) => now - p.t < life);
-    this.splats = this.splats.filter((s) => now - s.t < 0.7);
+    this.splats = this.splats.filter((s) => now - s.t < 0.5);
     for (const s of this.sparks) {
       s.life -= dt;
       s.x += s.vx * dt;
@@ -118,13 +118,11 @@ export class Brush {
 
     // ink splashes (normal blending)
     for (const s of this.splats) {
-      const k = (now - s.t) / 0.7;
-      g.globalAlpha = (1 - k) * 0.55;
+      // a quick sumi spatter around the cut; no central disc so the spirit stays readable
+      const k = (now - s.t) / 0.5;
+      g.globalAlpha = (1 - k) * (1 - k) * 0.5;
       g.fillStyle = s.color;
-      const grow = 0.7 + Math.min(1, k * 4) * 0.3;
-      g.beginPath();
-      g.arc(s.x, s.y, s.r * 0.55 * grow, 0, Math.PI * 2);
-      g.fill();
+      const grow = 0.8 + Math.min(1, k * 5) * 0.5;
       for (const d of s.drops) {
         g.beginPath();
         g.arc(s.x + Math.cos(d.a) * s.r * d.d * grow, s.y + Math.sin(d.a) * s.r * d.d * grow + k * 10, s.r * d.s, 0, Math.PI * 2);

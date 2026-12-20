@@ -752,7 +752,7 @@ function doCut(n: LiveNote, now: number, angle: number | null, stroke: number): 
 function startFever(): void {
   sfx.feverStart();
   world.setStorm(true);
-  world.flash(0.5, '#ffb3d6');
+  world.flash(0.3, '#ffb3d6');
   world.shake(0.25);
   feverShown = true;
   banner(`<span class="kanji">花吹雪</span><b>${L('fever_x', { x: FEVER.mult })}</b>`, 'fever', 2000);
@@ -934,9 +934,11 @@ function tickGame(now: number): void {
     for (const n of run.notes) {
       if (n.state !== 'pending' && n.state !== 'cracked') continue;
       if (n.kind === 'lantern') continue;
-      const tg = n.kind === 'koi' ? n.t : n.state === 'cracked' && n.t2 !== undefined ? n.t2 : n.t;
       // judged at the exact target time so a throttled tab still plays perfectly
-      if (now >= tg - 0.012) {
+      // (a loop, so an oni whose two beats both passed in one long frame gets both cuts)
+      for (let guard = 0; guard < 2 && (n.state === 'pending' || n.state === 'cracked'); guard++) {
+        const tg = n.kind === 'koi' ? n.t : n.state === 'cracked' && n.t2 !== undefined ? n.t2 : n.t;
+        if (now < tg - 0.012) break;
         strokeId++;
         const pair = n.kind === 'twin' ? run.notes.find((x) => x.id === n.pair) : undefined;
         doCut(n, tg, n.dir ?? 0, strokeId);

@@ -87,7 +87,9 @@ export class PetalRain {
           p = mod(p + uBox * 0.5, uBox) - uBox * 0.5;
           vec3 wp = uCenter + p;
           mat3 R = rot(aB.xyz + vec3(0.01), uTime * (1.0 + aB.w * 2.0) * (0.6 + uWind * 0.4) + aB.x * 6.0);
-          vec3 lp = R * (position * aA.w);
+          // petals right in front of the lens would blur into a milky veil: shrink them away
+          float dc = length(wp - cameraPosition);
+          vec3 lp = R * (position * aA.w) * smoothstep(2.5, 6.5, dc);
           vN = normalize(R * normal);
           vWP = wp + lp;
           vTone = aB.w;
@@ -105,8 +107,8 @@ export class PetalRain {
           vec3 albedo = mix(vec3(1.0, 0.62, 0.78), vec3(1.0, 0.92, 0.96), vTone);
           float diff = clamp((dot(n, uMoonDir) + 0.5) / 1.5, 0.0, 1.0);
           float trans = pow(clamp(dot(-V, uMoonDir), 0.0, 1.0), 2.0) * 0.6;
-          vec3 c = albedo * (uSkyAmb * 1.2 + uMoonCol * (diff * 0.8 + trans));
-          c *= 1.0 + uFever * 0.6;
+          vec3 c = albedo * (uSkyAmb * 1.1 + uMoonCol * (diff * 0.6 + trans * 0.8));
+          c *= 1.0 + uFever * 0.3;
           float d = length(cameraPosition - vWP);
           c = mix(c, uFogCol, smoothstep(uFogNear, uFogFar, d) * 0.8);
           gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);
@@ -178,7 +180,7 @@ export class Bursts {
       p.w.set(Math.random() * 10 - 5, Math.random() * 10 - 5, Math.random() * 10 - 5);
       p.max = p.life = 0.8 + Math.random() * 0.9;
       p.ink = Math.random() < (opts.ink ?? 0);
-      p.size = p.ink ? 0.5 + Math.random() * 0.6 : 0.6 + Math.random() * 0.9;
+      p.size = p.ink ? 0.22 + Math.random() * 0.3 : 0.6 + Math.random() * 0.9;
       const c = p.ink ? this.col.set('#1c0f22') : this.col.copy(opts.colors[k % opts.colors.length]);
       this.mesh.setColorAt(i, c);
     }

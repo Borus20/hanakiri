@@ -174,7 +174,7 @@ const blossomMat = (): THREE.ShaderMaterial =>
         vec3 c = albedo * (amb * 1.05 + uMoonCol * diff * 0.75 + lanternGlow(vWP) * 0.8) * occ;
         c += uPink * sss * uMoonCol * 0.6;
         c += uTip * rim * 0.28 * uMoonCol;
-        c *= 1.0 + uFever * 0.25;
+        c *= 1.0 + uFever * 0.12;
         c = applyFog(c, length(cameraPosition - vWP), vWP.y);
         gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);
       }`,
@@ -282,7 +282,7 @@ function flowerCards(clusters: { p: THREE.Vector3; s: number }[], scale: number,
         if (t.a < 0.5) discard;
         vec3 albedo = t.rgb * t.rgb * mix(0.85, 1.15, vTone);
         vec3 c = albedo * (uSkyAmb * 1.2 + uMoonCol * 0.75 + lanternGlow(vWP) * 0.8);
-        c *= 1.0 + uFever * 0.3;
+        c *= 1.0 + uFever * 0.15;
         c = applyFog(c, length(cameraPosition - vWP), vWP.y);
         gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);
       }`,

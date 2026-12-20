@@ -25,7 +25,7 @@ const PALETTES: Palette[] = [
   // deep night
   { top: '#04040f', mid: '#18143a', horizon: '#7a4a9a', fog: '#1c1838', moon: '#bcd0ff', skyAmb: '#2e2a62', groundAmb: '#16102a' },
 ];
-const STORM: Palette = { top: '#2a0a3a', mid: '#a03a7e', horizon: '#ffc0dc', fog: '#7a2e66', moon: '#ffe0f0', skyAmb: '#9a4a96', groundAmb: '#4a1a44' };
+const STORM: Palette = { top: '#1e0830', mid: '#802a6a', horizon: '#ff9ec8', fog: '#4e1c4a', moon: '#ffd6ec', skyAmb: '#7a3a80', groundAmb: '#3a1438' };
 
 const CAM_PLAY = { pos: new THREE.Vector3(0, 2.1, 8), look: new THREE.Vector3(0, 2.65, -10) };
 const PLANE_Z = 2.5;
@@ -300,9 +300,9 @@ export class World {
     const big = judge === 'perfect' || judge === 'golden';
     const cols = n.kind === 'koi'
       ? [new THREE.Color('#ffd060').multiplyScalar(3), new THREE.Color('#fff0b0').multiplyScalar(2.5)]
-      : [new THREE.Color('#ff8ac0').multiplyScalar(big ? 2.4 : 1.4), new THREE.Color('#ffd6e8').multiplyScalar(big ? 2 : 1.2), new THREE.Color('#ff5fa8').multiplyScalar(1.6)];
+      : [new THREE.Color('#ff8ac0').multiplyScalar(big ? 1.6 : 1.1), new THREE.Color('#ffd6e8').multiplyScalar(big ? 1.3 : 0.95), new THREE.Color('#ff5fa8').multiplyScalar(1.2)];
     const dir = new THREE.Vector3(Math.cos(angle), Math.sin(angle), 0);
-    this.bursts.emit(at, n.kind === 'koi' ? 60 : big ? 26 : 16, { speed: big ? 4 : 3, dir, colors: cols, ink: n.kind === 'koi' ? 0 : 0.35 });
+    this.bursts.emit(at, n.kind === 'koi' ? 60 : big ? 18 : 12, { speed: big ? 4 : 3, dir, colors: cols, ink: n.kind === 'koi' ? 0 : 0.18 });
     if (v instanceof SpiritView) {
       if (n.state === 'cracked') {
         // first hit on an oni: a flash, the mask cracks, it recoils
@@ -502,7 +502,7 @@ export class World {
     F.uTime.value = t;
     F.uFlash.value = this.flashAmt;
     F.uHurt.value = this.hurtAmt;
-    F.uBloom.value = 0.6 + this.storm * 0.45;
+    F.uBloom.value = 0.6 + this.storm * 0.2;
     F.uSat.value = 1.05 + this.storm * 0.15;
     this.post.render(this.scene, this.camera, this.camPos.z - PLANE_Z);
   }

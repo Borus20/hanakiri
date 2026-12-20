@@ -203,6 +203,8 @@ html.portrait kbd, html.touch kbd { display: none; }
 .menu-row .btn { flex: 1 1 0; min-width: 0; padding: 0.7em 0.6em; font-size: 14px; }
 .menu-row .btn.icon { flex: 0 0 auto; }
 .menu-row .btn span { overflow: hidden; text-overflow: ellipsis; }
+html.portrait .menu-row .btn:not(.icon) { flex-direction: column; gap: 2px; font-size: 11.5px; line-height: 1.15; padding: 0.55em 0.3em; }
+html.portrait .menu-row .btn:not(.icon) span { white-space: normal; text-align: center; }
 .btn.daily { justify-content: flex-start; text-align: start; background: linear-gradient(120deg, rgba(120, 180, 255, 0.22), rgba(255, 180, 220, 0.14)); }
 .btn.daily .bcol { display: grid; gap: 3px; }
 .btn.daily small { font-weight: 500; font-size: 12px; color: var(--muted); }
@@ -466,3 +468,4 @@ html.short .kcard { padding: 6px 12px; }
 @media (prefers-reduced-motion: reduce) {
   .shine::after, .life, .fox-head, .fox-tail, .bubble { animation: none; }
 }
+html.short .menu-row .btn:not(.icon) { font-size: 12px; padding: 0.55em 0.4em; }
