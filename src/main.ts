@@ -434,7 +434,7 @@ async function finishRun(): Promise<void> {
   if (r.over) {
     sfx.gameOver();
     r.endNight();
-    checkpoint(r.nightIndex, r.score);
+    // no checkpoint: the failed night was cut short, and the final submit checks it against real time
   }
   for (const k of newKinds) if (!save.seen.includes(k)) save.seen.push(k);
   const tot = r.totals();

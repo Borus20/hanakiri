@@ -27,6 +27,8 @@ const PALETTES: Palette[] = [
 ];
 const STORM: Palette = { top: '#1e0830', mid: '#802a6a', horizon: '#ff9ec8', fog: '#4e1c4a', moon: '#ffd6ec', skyAmb: '#7a3a80', groundAmb: '#3a1438' };
 
+const REDUCED_MOTION = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const CAM_PLAY = { pos: new THREE.Vector3(0, 2.1, 8), look: new THREE.Vector3(0, 2.65, -10) };
 const PLANE_Z = 2.5;
 
@@ -224,10 +226,12 @@ export class World {
   }
 
   shake(a: number): void {
+    if (REDUCED_MOTION) return;
     this.shakeAmt = Math.max(this.shakeAmt, a);
   }
 
   flash(a: number, color = '#ffd6ea'): void {
+    if (REDUCED_MOTION) a *= 0.4;
     this.flashAmt = Math.max(this.flashAmt, a);
     this.post.final.uniforms.uFlashCol.value.set(color);
   }
