@@ -1,0 +1,22 @@
+{
+  "name": "hanakiri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HANAKIRI — a 3D rhythm-slash game in a cherry-blossom grove at night. Cut the shadow spirits on the beat, keep the blossoms.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}
