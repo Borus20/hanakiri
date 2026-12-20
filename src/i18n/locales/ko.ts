@@ -49,7 +49,7 @@ export const ko: Dict = {
 
   coach_cut: '고리가 닫힐 때 영혼을 가로질러 스와이프',
   coach_tap: '탭이나 스와이프 모두 OK. 속도보다 박자가 중요해요.',
-  coach_keys: '마우스: 드래그로 베기. 키보드: 스페이스 또는 방향키.',
+  coach_keys: '마우스: 클릭 없이 지나가기만 하면 베어요. 키보드: 스페이스 또는 방향키.',
   tag_lantern: '베지 마!',
   tag_arrow: '화살표 방향',
   tag_twin: '한 번에 둘',

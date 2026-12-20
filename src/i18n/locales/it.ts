@@ -49,7 +49,7 @@ export const it: Dict = {
 
   coach_cut: 'Scorri attraverso lo spirito quando l’anello si chiude',
   coach_tap: 'Tocca o scorri. Il ritmo conta più della velocità.',
-  coach_keys: 'Mouse: trascina attraverso. Tastiera: Spazio o le frecce.',
+  coach_keys: 'Mouse: passaci sopra, senza cliccare. Tastiera: Spazio o le frecce.',
   tag_lantern: 'Non tagliare!',
   tag_arrow: 'Segui la freccia',
   tag_twin: 'Un colpo, tutti e due',

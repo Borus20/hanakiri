@@ -49,7 +49,7 @@ export const pt: Dict = {
 
   coach_cut: 'Deslize pelo espírito quando o anel se fechar',
   coach_tap: 'Toque ou deslize. O ritmo importa mais que a velocidade.',
-  coach_keys: 'Mouse: arraste através. Teclado: Espaço ou as setas.',
+  coach_keys: 'Mouse: só passe por cima, sem clicar. Teclado: Espaço ou as setas.',
   tag_lantern: 'Não corte!',
   tag_arrow: 'Siga a seta',
   tag_twin: 'Um golpe, os dois',

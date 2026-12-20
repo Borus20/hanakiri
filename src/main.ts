@@ -8,7 +8,7 @@ import { PLAY_URL, isOfficialHost } from './config';
 import type { Night } from './game/chart';
 import {
   BLADES, CHARMS, CHARM_DESC, CHARM_NAME, CHARM_VALUES, DAILY_NIGHTS, FEVER, KIND_HINT, KIND_ICON, KIND_NAME, MAX_PETALS,
-  MULT_AT, OMEN_HINT, OMEN_ICON, OMEN_NAME, REGROW_CRANE, REGROW_EVERY, WINDOW, dayNumber, multFor, rating,
+  MULT_AT, OMEN_HINT, OMEN_ICON, OMEN_NAME, REGROW_CRANE, REGROW_EVERY, dayNumber, goodWindow, multFor, rating,
   type CharmId, type Kind,
 } from './game/data';
 import { Run, bladeUnlocked, dailySeed, type HitResult, type LiveNote } from './game/session';
@@ -657,7 +657,7 @@ function isDue(n: LiveNote, now: number): boolean {
   if (n.kind === 'koi') return Math.abs(now - n.t) <= (n.dur ?? 1) / 2;
   if (n.kind === 'lantern') return Math.abs(now - n.t) <= 0.11;
   const target = n.state === 'cracked' && n.t2 !== undefined ? n.t2 : n.t;
-  return Math.abs(now - target) <= WINDOW.good;
+  return Math.abs(now - target) <= goodWindow(run?.night.level ?? 99);
 }
 
 function angleDiff(a: number, b: number): number {
@@ -770,13 +770,16 @@ function afterMistake(lost: boolean): void {
 }
 
 /** Test one stroke segment (CSS px) against everything due. */
-function slashSegment(x0: number, y0: number, x1: number, y1: number, now: number, tap: boolean): void {
+/** `hover`: a mouse moving without a pressed button. It slices spirits, but sacred lanterns are only
+ *  harmed by a deliberate (pressed) stroke, so simply moving the mouse around is never punished. */
+function slashSegment(x0: number, y0: number, x1: number, y1: number, now: number, tap: boolean, hover = false): void {
   if (!run || state !== 'play') return;
   const night = run.night;
   const R = world.pxRadius() * 1.25 * (run.charms.has('blade') ? 1 + CHARM_VALUES.blade / 100 : 1);
   const ang = strokeAngle();
   for (const n of run.notes) {
     if (!isDue(n, now)) continue;
+    if (hover && n.kind === 'lantern') continue;
     const p = world.project(notePos(n, now, night, world.layout, tmpV));
     const r = n.kind === 'lantern' ? R * 0.8 : n.kind === 'koi' ? R * 1.4 : R;
     const hit = tap ? Math.hypot(x1 - p.x, y1 - p.y) <= r : segHitsCircle(x0, y0, x1, y1, p.x, p.y, r);
@@ -818,9 +821,38 @@ brushCanvas.addEventListener('pointerdown', (e) => {
   slashSegment(e.clientX, e.clientY, e.clientX, e.clientY, gameNow(), true);
 });
 
+let hoverT = 0;
 brushCanvas.addEventListener('pointermove', (e) => {
   if (!e.isTrusted) untrusted++;
-  if (!down || state !== 'play') return;
+  if (state !== 'play') return;
+  if (!down) {
+    // A mouse slices just by moving over a spirit: holding a button while aiming is hard work.
+    if (e.pointerType !== 'mouse') return;
+    const pt = performance.now() / 1000;
+    if (pt - hoverT > 0.15) {
+      // a pause ends the hover "stroke" (twins must be taken in one motion)
+      strokeId++;
+      recent.length = 0;
+      brush.lift();
+      lastX = e.clientX;
+      lastY = e.clientY;
+    }
+    hoverT = pt;
+    const now = gameNow();
+    const evs = (e.getCoalescedEvents?.() ?? [e]) as PointerEvent[];
+    for (const ev of evs.length ? evs : [e]) {
+      const x = ev.clientX;
+      const y = ev.clientY;
+      recent.push({ x, y, t: pt });
+      if (recent.length > 12) recent.shift();
+      // the blade trail shows only while the mouse moves briskly, not while it rests
+      if (Math.hypot(x - lastX, y - lastY) > 4) brush.add(x, y, pt);
+      slashSegment(lastX, lastY, x, y, now, false, true);
+      lastX = x;
+      lastY = y;
+    }
+    return;
+  }
   const evs = (e.getCoalescedEvents?.() ?? [e]) as PointerEvent[];
   const now = gameNow();
   for (const ev of evs.length ? evs : [e]) {
@@ -959,7 +991,7 @@ function tickGame(now: number): void {
         continue;
       }
       const target = n.state === 'cracked' && n.t2 !== undefined ? n.t2 : n.t;
-      if (now > target + WINDOW.good) {
+      if (now > target + goodWindow(night.level)) {
         const lost = run.miss(n);
         world.missFx(n);
         sfx.miss();

@@ -48,7 +48,7 @@ export const en = {
 
   coach_cut: 'Swipe through the spirit as the ring closes',
   coach_tap: 'Tap or swipe. The beat matters more than speed.',
-  coach_keys: 'Mouse: drag through it. Keyboard: Space or the arrow keys.',
+  coach_keys: 'Mouse: just move through it, no click needed. Keyboard: Space or the arrow keys.',
   tag_lantern: 'Never cut!',
   tag_arrow: 'Follow the arrow',
   tag_twin: 'One stroke, both',

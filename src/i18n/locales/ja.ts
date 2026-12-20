@@ -49,7 +49,7 @@ export const ja: Dict = {
 
   coach_cut: '輪が閉じたら霊をなぞって斬ろう',
   coach_tap: 'タップでもスワイプでもOK。速さよりリズム。',
-  coach_keys: 'マウス：ドラッグで斬る。キーボード：スペースか矢印キー。',
+  coach_keys: 'マウス：クリック不要、なぞるだけで斬れる。キーボード：スペースか矢印キー。',
   tag_lantern: '斬るな！',
   tag_arrow: '矢印の向きに',
   tag_twin: '一太刀で二体',

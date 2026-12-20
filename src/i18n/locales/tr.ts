@@ -49,7 +49,7 @@ export const tr: Dict = {
 
   coach_cut: 'Halka kapanırken ruhun içinden kaydır',
   coach_tap: 'Dokun ya da kaydır. Ritim hızdan önemlidir.',
-  coach_keys: 'Fare: içinden sürükle. Klavye: Boşluk ya da ok tuşları.',
+  coach_keys: 'Fare: tıklamadan üzerinden geçir. Klavye: Boşluk ya da ok tuşları.',
   tag_lantern: 'Kesme!',
   tag_arrow: 'Oku izle',
   tag_twin: 'Tek darbe, ikisi',

@@ -49,7 +49,7 @@ export const de: Dict = {
 
   coach_cut: 'Wische durch den Geist, wenn sich der Ring schließt',
   coach_tap: 'Tippen oder wischen. Der Takt zählt mehr als Tempo.',
-  coach_keys: 'Maus: hindurchziehen. Tastatur: Leertaste oder Pfeiltasten.',
+  coach_keys: 'Maus: einfach darüberfahren, ohne Klicken. Tastatur: Leertaste oder Pfeiltasten.',
   tag_lantern: 'Nicht schneiden!',
   tag_arrow: 'Folge dem Pfeil',
   tag_twin: 'Ein Strich, beide',

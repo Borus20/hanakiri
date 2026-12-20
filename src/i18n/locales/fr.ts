@@ -49,7 +49,7 @@ export const fr: Dict = {
 
   coach_cut: 'Glisse à travers l’esprit quand l’anneau se referme',
   coach_tap: 'Touche ou glisse. Le rythme compte plus que la vitesse.',
-  coach_keys: 'Souris : glisse à travers. Clavier : Espace ou les flèches.',
+  coach_keys: 'Souris : passe simplement dessus, sans cliquer. Clavier : Espace ou les flèches.',
   tag_lantern: 'Ne pas trancher !',
   tag_arrow: 'Suis la flèche',
   tag_twin: 'Un trait, les deux',

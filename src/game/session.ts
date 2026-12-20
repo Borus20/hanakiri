@@ -4,7 +4,7 @@
 import { makeNight, type Night, type Note } from './chart';
 import {
   BLADES, CHARMS, CHARM_VALUES, DAILY_NIGHTS, DIR_BONUS, FEVER, GOLDEN_POINTS, INK_MULT, MAX_PETALS, POINTS,
-  REGROW_CRANE, REGROW_EVERY, TWIN_BONUS, WINDOW, bpmFor, dailyBpm, dailyLevel, multFor, rating,
+  REGROW_CRANE, REGROW_EVERY, TWIN_BONUS, WINDOW, bpmFor, goodWindow, dailyBpm, dailyLevel, multFor, rating,
   type CharmId, type Judge, type Omen,
 } from './data';
 import { Rng, hashString } from './rng';
@@ -126,7 +126,7 @@ export class Run {
     const k = this.windowScale();
     if (a <= WINDOW.perfect * k) return 'perfect';
     if (a <= WINDOW.great * k) return 'great';
-    if (a <= WINDOW.good) return 'good';
+    if (a <= goodWindow(this.night.level)) return 'good';
     return null;
   }
 

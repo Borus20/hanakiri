@@ -26,7 +26,7 @@
 -- ---------------------------------------------------------------- game constants (keep in sync)
 -- src/game/data.ts
 --   A night is one song: COUNT_IN 4 + 64 beats.  nightSeconds = 68 * 60 / bpm.
---   Endless night n: bpm = min(150, 84 + 6 (n - 1)).   Daily night i (1..5): bpm = 92 + 8 (i - 1).
+--   Endless night n: bpm = min(150, 72 + 6 (n - 1)).   Daily night i (1..5): bpm = 92 + 8 (i - 1).
 --   Nothing in the game makes a night shorter.
 --   Notes sit on an eighth-note grid and twins come in pairs => at most 64 * 2 * 2 = 256 cuts a night,
 --   and at most 4 cuts a beat => 10 cuts a second at 150 bpm.
@@ -35,7 +35,7 @@
 create or replace function public.hk_bpm(p_mode text, n int) returns numeric
 language sql immutable as $$
   select case when p_mode like 'd%' then (92 + 8 * (greatest(n, 1) - 1))::numeric
-              else least(150, 84 + 6 * (greatest(n, 1) - 1))::numeric end
+              else least(150, 72 + 6 * (greatest(n, 1) - 1))::numeric end
 $$;
 
 create or replace function public.hk_night_seconds(p_mode text, n int) returns numeric

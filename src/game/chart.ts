@@ -95,7 +95,7 @@ export function makeNight(o: ChartOpts): Night {
   }
 
   // ---- rhythm: 8 eighth-note slots per bar. Phrases of 2 bars repeat so the song is learnable.
-  const onP = Math.min(0.92, 0.5 + level * 0.06);
+  const onP = Math.min(0.92, 0.36 + level * 0.07); // night 1 is sparse, night 8 is full
   const offP = level < 4 ? 0 : Math.min(0.5, 0.12 + (level - 4) * 0.05);
   const phrase = (): number[] => {
     const r: number[] = [];

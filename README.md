@@ -9,8 +9,8 @@ Everything you see and hear is made in code: the 3D grove, the spirits, the fox 
 ## The game
 
 - **One night = one song.** Every night is a new procedural song of 64 beats in a Japanese pentatonic mode (yo, in, hirajoshi, ryukyu or kumoi), with its own chords, bass and taiko. Spirits sit on its notes, so playing well literally plays the melody.
-- **Cut on the beat.** A ring closes on each spirit. Perfect ±55 ms, Great ±110 ms, Good ±170 ms. Off-beat cuts show ◂ (early) or ▸ (late), so timing can be learned.
-- **Rising stakes.** Night 1 is 84 BPM; every night adds 6 BPM (up to 150), and a new kind of spirit joins on nights 1–6.
+- **Cut on the beat.** A ring closes on each spirit. Perfect ±55 ms, Great ±110 ms, Good ±170 ms (±255 ms on night 1, narrowing to ±170 by night 5). Off-beat cuts show ◂ (early) or ▸ (late), so timing can be learned.
+- **Gentle start, rising stakes.** Night 1 is 72 BPM, sparse, and spirits take 2.2 s to fly in. Every night adds 6 BPM (up to 150), more notes and a faster approach (down to 0.95 s by night 12), and a new kind of spirit joins on nights 1–6.
 - **Combo and multiplier.** ×2 at 10, ×3 at 25, ×4 at 50, ×5 at 100. The multiplier ring and combo counter sit at the bottom of the screen.
 - **Hanafubuki (blossom storm).** Perfect and Great cuts fill a gauge. When it is full, the grove turns into a blizzard of petals and every point is doubled for 16 beats.
 - **Five petals.** A spirit that gets through, or a sacred lantern you cut, costs a petal. Every 30 combo regrows one.
@@ -62,7 +62,7 @@ Before choosing the concept I looked at what makes popular Japanese-themed games
 
 | | Touch / mouse | Keyboard |
 |---|---|---|
-| Cut | swipe or drag through a spirit (tap works, except for arrows) | Space, J, F, K, X or Z cut the next spirit |
+| Cut | swipe through a spirit; with a mouse just move the cursor through it, no click needed (tap works, except for arrows) | Space, J, F, K, X or Z cut the next spirit |
 | Cut in a direction | swipe along the arrow | arrow keys or WASD |
 | Pick a charm | tap a card | 1, 2, 3 |
 | Pause | ❚❚ | Esc or P |
@@ -104,6 +104,8 @@ These were made without a review, so they are written down here to be easy to ch
 - **Genre.** Rhythm plus slash, not a slicing game with random throws. The music gives every cut a reason and a timing, so skill is learnable and a run feels like a performance.
 - **Notes from a scale.** Pentatonic modes have no "wrong" notes, so a generated song always sounds musical, and every cut adds to it. A miss stops a note, which is the most natural way to "hear" a mistake.
 - **Spirits, not people.** The Kagebana are ink-and-paper masks with a soft body. They read well at a glance, they suit a stylised look, and they keep the game friendly for all ages. No blood: a cut spirit splits into two halves and dissolves into petals.
+- **Mouse without clicking.** Holding a button while aiming made mouse play much harder than touch, so a moving mouse slices spirits on its own. Sacred lanterns are only harmed by a pressed stroke, so moving the mouse around is never punished.
+- **Easy first nights.** Night 1 is slow (72 BPM), sparse, with a long approach and a wider Good window; the game reaches its full speed and density around nights 8–12. Players learn the verb before the game asks for speed.
 - **Fair fail rules.** Wrong-way arrows break the combo but cost no petal. The fox-whisker charm forgives a mistake, petals regrow, and nothing is lost between runs.
 - **Charms are sidegrades.** Only plum ink adds score (+15%). The rest make the game easier or different. That keeps leaderboard runs comparable and keeps the server's maximum easy to compute.
 - **Daily = fixed levels.** Daily nights are levels 2, 4, 6, 8, 10 at 92–124 BPM, so everyone sees every spirit and the run stays about 3.5 minutes.
@@ -144,7 +146,7 @@ The browser can't write to the table. It can only call three database functions:
 
 The limits are hard physical limits from the rules, so no real player can pass them:
 
-- a night lasts (4 + 64) beats: 68 × 60 / BPM seconds, with BPM = min(150, 84 + 6 (n − 1)) in endless and 92 + 8 (i − 1) in the daily. Nothing in the game shortens a night;
+- a night lasts (4 + 64) beats: 68 × 60 / BPM seconds, with BPM = min(150, 72 + 6 (n − 1)) in endless and 92 + 8 (i − 1) in the daily. Nothing in the game shortens a night;
 - notes sit on an eighth-note grid and twins come in pairs, so a night has at most 256 cuts, and there are never more than 10 cuts a second;
 - one cut is worth at most 2 300 points (100 perfect × 1.5 arrow + 50 twin bonus, × 5 combo × 2 storm × 1.15 plum ink), and a golden koi at most 5 750, three a night at most;
 - a daily has at most 5 nights.

@@ -49,7 +49,7 @@ export const zh: Dict = {
 
   coach_cut: '光环收拢时划过灵体',
   coach_tap: '点按或滑动都行。节拍比速度更重要。',
-  coach_keys: '鼠标：拖动划过。键盘：空格或方向键。',
+  coach_keys: '鼠标：无需点击，划过即可。键盘：空格或方向键。',
   tag_lantern: '别斩！',
   tag_arrow: '顺着箭头',
   tag_twin: '一刀两个',

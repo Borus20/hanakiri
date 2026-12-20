@@ -2,7 +2,7 @@ import { sfx } from '../audio';
 import {
   BLADES, CHARMS, CHARM_DESC, CHARM_NAME, CHARM_VALUES, DAILY_NIGHTS, DIR_BONUS, ENDLESS_FROM, FEVER, GOLDEN_POINTS, INK_MULT,
   KIND_HINT, KIND_ICON, KIND_NAME, MAX_PETALS, MULT_AT, OMENS, OMEN_HINT, OMEN_ICON, OMEN_NAME, POINTS, REGROW_CRANE, REGROW_EVERY,
-  TWIN_BONUS, UNLOCKS, WINDOW, BPM_START, BPM_STEP, BPM_MAX, BEATS_PER_NIGHT, dayNumber, type CharmId,
+  TWIN_BONUS, UNLOCKS, WINDOW, goodWindow, BPM_START, BPM_STEP, BPM_MAX, BEATS_PER_NIGHT, dayNumber, type CharmId,
 } from '../game/data';
 import { bladeUnlocked } from '../game/session';
 import { LANGS, detectLang, fmtNum, lang, setLang, t } from '../i18n';
@@ -65,7 +65,7 @@ export function openHowto(): void {
       <table class="pay"><thead><tr><th></th><th>±ms</th><th>${L('g_base')}</th></tr></thead><tbody>
       <tr><td>極 ${L('j_perfect')}</td><td class="mono">${Math.round(WINDOW.perfect * 1000)}</td><td class="mono">${POINTS.perfect}</td></tr>
       <tr><td>良 ${L('j_great')}</td><td class="mono">${Math.round(WINDOW.great * 1000)}</td><td class="mono">${POINTS.great}</td></tr>
-      <tr><td>可 ${L('j_good')}</td><td class="mono">${Math.round(WINDOW.good * 1000)}</td><td class="mono">${POINTS.good}</td></tr></tbody></table>`),
+      <tr><td>可 ${L('j_good')}</td><td class="mono">${Math.round(WINDOW.good * 1000)}–${Math.round(goodWindow(1) * 1000)}</td><td class="mono">${POINTS.good}</td></tr></tbody></table>`),
     sec(L('g_spirits_t'), `<ul class="rules">${kinds}</ul>`),
     sec(L('g_score_t'), `<ul class="bul">
       <li>🔥 ${L('g_combo', { list: mults })}</li>

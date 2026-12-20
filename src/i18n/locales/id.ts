@@ -49,7 +49,7 @@ export const id: Dict = {
 
   coach_cut: 'Usap melewati roh saat cincinnya menutup',
   coach_tap: 'Ketuk atau usap. Ketukan lebih penting daripada kecepatan.',
-  coach_keys: 'Mouse: seret melewatinya. Keyboard: Spasi atau tombol panah.',
+  coach_keys: 'Mouse: cukup lewati, tanpa klik. Keyboard: Spasi atau tombol panah.',
   tag_lantern: 'Jangan tebas!',
   tag_arrow: 'Ikuti panah',
   tag_twin: 'Satu tebasan, dua',

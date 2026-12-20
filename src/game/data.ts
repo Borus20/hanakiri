@@ -10,7 +10,7 @@ import type { Key } from '../i18n';
 export const BEATS_PER_NIGHT = 64;
 /** Count-in beats before the first spirit arrives. */
 export const COUNT_IN = 4;
-export const BPM_START = 84;
+export const BPM_START = 72;
 export const BPM_STEP = 6;
 export const BPM_MAX = 150;
 /** Tempo of an endless night. */
@@ -18,10 +18,16 @@ export const bpmFor = (night: number): number => Math.min(BPM_MAX, BPM_START + B
 /** Seconds a night lasts (count-in + music). Nothing in the game ever makes a night shorter. */
 export const nightSeconds = (bpm: number): number => ((COUNT_IN + BEATS_PER_NIGHT) * 60) / bpm;
 /** Seconds a spirit needs from the grove to the cutting plane. */
-export const approachFor = (level: number): number => Math.max(0.95, 1.7 - 0.07 * (level - 1));
+export const approachFor = (level: number): number => Math.max(0.95, 2.2 - 0.12 * (level - 1));
 
 /** Timing windows (± seconds around the beat). */
 export const WINDOW = { perfect: 0.055, great: 0.11, good: 0.17 };
+/** Early nights forgive more: the outer (Good) window is this much wider on night 1 and narrows to normal by EASY_UNTIL. */
+export const EASY_WINDOW = 1.5;
+export const EASY_UNTIL = 5;
+/** The Good window (± seconds) at a difficulty level. Perfect and Great never change. */
+export const goodWindow = (level: number): number =>
+  WINDOW.good * (1 + ((EASY_WINDOW - 1) * Math.max(0, EASY_UNTIL - level)) / (EASY_UNTIL - 1));
 export type Judge = 'perfect' | 'great' | 'good';
 
 // ---------------------------------------------------------------- score
