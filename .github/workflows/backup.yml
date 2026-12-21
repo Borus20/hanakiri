@@ -9,7 +9,7 @@
 #
 # Needs two repository secrets (Settings → Secrets and variables → Actions):
 #   VITE_SUPABASE_URL           the project URL (already used by the deploy workflow)
-#   SUPABASE_SERVICE_ROLE_KEY   Supabase → Project Settings → API → service_role key (keep it secret)
+#   SUPABASE_SERVICE_ROLE_KEY   Supabase → Settings → API Keys → a secret key, or the older service_role key (keep it secret)
 # Without them the job does nothing and still succeeds.
 #
 # To restore: Actions → "Leaderboard backup" → a run → download "hk-scores-…" → scores.json.
@@ -40,13 +40,15 @@ jobs:
           mkdir -p backup
           # IP hashes are left out on purpose: the artifact may be downloadable by other GitHub users.
           cols="id,mode,name,score,night,client_id,country,created_at,duration_s,flagged,flags"
+          # Secret keys (sb_secret_...) go in the apikey header only; older service_role keys go in both.
+          auth=(); case "$KEY" in sb_*) ;; *) auth=(-H "Authorization: Bearer $KEY") ;; esac
           page=0
           echo "[" > backup/scores.json
           first=1
           while : ; do
             from=$((page * 1000)); to=$((from + 999))
             body=$(curl -fsS "$URL/rest/v1/hk_scores?select=$cols&order=id.asc" \
-              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Range: $from-$to")
+              -H "apikey: $KEY" "${auth[@]}" -H "Range: $from-$to")
             rows=$(echo "$body" | jq 'length')
             [ "$rows" -eq 0 ] && break
             [ $first -eq 0 ] && echo "," >> backup/scores.json

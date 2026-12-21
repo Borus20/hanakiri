@@ -23,8 +23,13 @@ const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 /** Copies of the game on unofficial hosts never talk to the world leaderboard. */
 export const online = Boolean(URL_ && KEY) && isOfficialHost();
 
+/** Publishable keys (sb_publishable_...) aren't JWTs and go in `apikey` only; the older anon keys go in both headers. */
+export function keyHeaders(): Record<string, string> {
+  return KEY!.startsWith('sb_') ? { apikey: KEY! } : { apikey: KEY!, Authorization: `Bearer ${KEY}` };
+}
+
 function headers(extra: Record<string, string> = {}): HeadersInit {
-  return { apikey: KEY!, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...extra };
+  return { ...keyHeaders(), 'Content-Type': 'application/json', ...extra };
 }
 
 /** Monday 00:00 UTC of the current week: the weekly board resets then, so newcomers always have a shot. */

@@ -25,6 +25,9 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
         env:
+          # Repository variables: the public address of the game (see README).
+          VITE_PLAY_URL: ${{ vars.VITE_PLAY_URL }}
+          VITE_REPO_URL: ${{ vars.VITE_REPO_URL }}
           # Optional: set these repository secrets to turn on the world leaderboard (see README).
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}

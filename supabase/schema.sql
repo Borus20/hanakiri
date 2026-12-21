@@ -116,6 +116,7 @@ create policy "hk scores are public" on public.hk_scores for select using (not f
 revoke all on public.hk_runs from anon, authenticated;
 revoke all on public.hk_scores from anon, authenticated;
 grant select (id, mode, name, score, night, client_id, created_at, country) on public.hk_scores to anon, authenticated;
+grant select on public.hk_scores to service_role; -- for the backup job
 
 -- ---------------------------------------------------------------- helpers
 create or replace function public.hk_ip_hash() returns text
