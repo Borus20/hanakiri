@@ -4,6 +4,8 @@ A rhythm game in a cherry grove at night. Shadow spirits fly out of an old sakur
 song. Cut one on the beat and the cut plays that note on a koto. Miss it, and the note is gone from the melody and
 the tree loses a petal.
 
+![A path under cherry trees leads to a red gate at night](docs/grove.webp)
+
 It runs in the browser, on computers and phones. The grove, the spirits, the songs and the sounds are made by code.
 
 ## How it plays
