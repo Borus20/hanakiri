@@ -141,9 +141,11 @@ export const pt: Dict = {
   from_night: 'a partir da noite {n}',
 
   g_goal_t: 'O bosque',
-  g_goal: 'Toda noite de primavera os Kagebana, espíritos de sombra, saem da cerejeira milenar para roubar sua luz. Corte-os no ritmo da canção noturna e mantenha as flores vivas.',
+  g_goal:
+    'Toda noite de primavera os Kagebana, espíritos de sombra, saem da cerejeira milenar para roubar sua luz. Corte-os no ritmo da canção noturna e mantenha as flores vivas.',
   g_cut_t: 'Cortar',
-  g_cut: 'Cada espírito voa até seu lugar com um anel que encolhe. Deslize por ele (ou toque) quando o anel o tocar. Cada corte toca a nota do espírito na melodia. Só dá para cortar quando ele chega ao lugar.',
+  g_cut:
+    'Cada espírito voa até seu lugar com um anel que encolhe. Deslize por ele (ou toque) quando o anel o tocar. Cada corte toca a nota do espírito na melodia. Só dá para cortar quando ele chega ao lugar.',
   g_base: 'Pontos',
   g_spirits_t: 'Espíritos',
   g_score_t: 'Pontuação',
@@ -151,19 +153,24 @@ export const pt: Dict = {
   g_arrow: 'Máscara-seta cortada na direção certa: +{pct}%.',
   g_twin: 'Os dois gêmeos num golpe: +{n} cada.',
   g_koi: 'Carpa dourada: {n}, vezes o multiplicador.',
-  g_storm: 'Perfeito enche a barra de tempestade em {p}, Ótimo em {g}. Cheia, uma tempestade de flores dobra (×{x}) cada ponto por {beats} tempos.',
+  g_storm:
+    'Perfeito enche a barra de tempestade em {p}, Ótimo em {g}. Cheia, uma tempestade de flores dobra (×{x}) cada ponto por {beats} tempos.',
   g_petals_t: 'Pétalas',
-  g_petals: 'Você tem {n} pétalas. Um espírito que passa, ou uma lanterna sagrada cortada, custa uma. Perdeu todas, fim da partida.',
+  g_petals:
+    'Você tem {n} pétalas. Um espírito que passa, ou uma lanterna sagrada cortada, custa uma. Perdeu todas, fim da partida.',
   g_regrow: 'A cada {n} de combo uma pétala volta.',
   g_wrong: 'Cortar uma máscara-seta do lado errado quebra o combo mas não custa pétala.',
   g_nights_t: 'Noites',
-  g_nights: 'Uma noite é uma música de {beats} tempos. A primeira tem {bpm} BPM; cada noite soma {step} BPM, até {max}. Novos espíritos chegam nas noites listadas acima.',
+  g_nights:
+    'Uma noite é uma música de {beats} tempos. A primeira tem {bpm} BPM; cada noite soma {step} BPM, até {max}. Novos espíritos chegam nas noites listadas acima.',
   g_charms_t: 'Amuletos',
-  g_charms: 'Depois de cada noite escolha um de três amuletos. Eles duram a partida toda. A tinta de ameixa é a única que soma pontos (+{ink}%). Mais amuletos se abrem nas noites avançadas.',
+  g_charms:
+    'Depois de cada noite escolha um de três amuletos. Eles duram a partida toda. A tinta de ameixa é a única que soma pontos (+{ink}%). Mais amuletos se abrem nas noites avançadas.',
   g_omens_t: 'Presságios',
   g_omens: 'A partir da noite {n}, uma noite pode trazer um presságio:',
   g_daily_t: 'Diário',
-  g_daily: 'Uma partida de {n} noites com todos os espíritos: as mesmas músicas, espíritos e amuletos para todos no mesmo dia. Jogue todo dia para manter a sequência e compartilhe o cartão.',
+  g_daily:
+    'Uma partida de {n} noites com todos os espíritos: as mesmas músicas, espíritos e amuletos para todos no mesmo dia. Jogue todo dia para manter a sequência e compartilhe o cartão.',
   g_controls_t: 'Controles',
   k_mouse: 'Toque / mouse',
   k_swipe: 'Deslize ou arraste pelo espírito; tocar também funciona (menos nas setas)',

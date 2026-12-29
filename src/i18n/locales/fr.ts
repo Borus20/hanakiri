@@ -141,9 +141,11 @@ export const fr: Dict = {
   from_night: 'dès la nuit {n}',
 
   g_goal_t: 'Le bosquet',
-  g_goal: 'Chaque nuit de printemps, les Kagebana, esprits d’ombre, s’échappent du cerisier millénaire pour voler sa lumière. Tranche-les au rythme du chant nocturne et garde les fleurs en vie.',
+  g_goal:
+    'Chaque nuit de printemps, les Kagebana, esprits d’ombre, s’échappent du cerisier millénaire pour voler sa lumière. Tranche-les au rythme du chant nocturne et garde les fleurs en vie.',
   g_cut_t: 'Trancher',
-  g_cut: 'Chaque esprit vole vers sa place avec un anneau qui rétrécit. Glisse à travers (ou touche-le) quand l’anneau le touche. Chaque coupe joue la note de l’esprit dans la mélodie. On ne peut le trancher qu’une fois arrivé.',
+  g_cut:
+    'Chaque esprit vole vers sa place avec un anneau qui rétrécit. Glisse à travers (ou touche-le) quand l’anneau le touche. Chaque coupe joue la note de l’esprit dans la mélodie. On ne peut le trancher qu’une fois arrivé.',
   g_base: 'Points',
   g_spirits_t: 'Esprits',
   g_score_t: 'Score',
@@ -151,19 +153,24 @@ export const fr: Dict = {
   g_arrow: 'Masque flèche tranché dans le bon sens : +{pct} %.',
   g_twin: 'Les deux jumeaux d’un trait : +{n} chacun.',
   g_koi: 'Koï doré : {n}, fois le multiplicateur.',
-  g_storm: 'Parfait remplit la jauge de tempête de {p}, Super de {g}. Pleine, une tempête de fleurs double (×{x}) chaque point pendant {beats} temps.',
+  g_storm:
+    'Parfait remplit la jauge de tempête de {p}, Super de {g}. Pleine, une tempête de fleurs double (×{x}) chaque point pendant {beats} temps.',
   g_petals_t: 'Pétales',
-  g_petals: 'Tu as {n} pétales. Un esprit qui passe, ou une lanterne sacrée tranchée, en coûte un. Perds-les tous et la partie s’arrête.',
+  g_petals:
+    'Tu as {n} pétales. Un esprit qui passe, ou une lanterne sacrée tranchée, en coûte un. Perds-les tous et la partie s’arrête.',
   g_regrow: 'Tous les {n} de combo, un pétale repousse.',
   g_wrong: 'Trancher un masque flèche à contresens casse le combo mais ne coûte pas de pétale.',
   g_nights_t: 'Nuits',
-  g_nights: 'Une nuit est une chanson de {beats} temps. La première est à {bpm} BPM ; chaque nuit ajoute {step} BPM, jusqu’à {max}. Les nouveaux esprits arrivent aux nuits indiquées ci-dessus.',
+  g_nights:
+    'Une nuit est une chanson de {beats} temps. La première est à {bpm} BPM ; chaque nuit ajoute {step} BPM, jusqu’à {max}. Les nouveaux esprits arrivent aux nuits indiquées ci-dessus.',
   g_charms_t: 'Charmes',
-  g_charms: 'Après chaque nuit, choisis un charme parmi trois. Ils durent toute la partie. L’encre de prune est la seule qui ajoute du score (+{ink} %). D’autres charmes se débloquent aux nuits plus lointaines.',
+  g_charms:
+    'Après chaque nuit, choisis un charme parmi trois. Ils durent toute la partie. L’encre de prune est la seule qui ajoute du score (+{ink} %). D’autres charmes se débloquent aux nuits plus lointaines.',
   g_omens_t: 'Présages',
   g_omens: 'Dès la nuit {n}, une nuit peut apporter un présage :',
   g_daily_t: 'Quotidien',
-  g_daily: 'Une partie de {n} nuits avec tous les esprits : mêmes chansons, esprits et charmes pour tout le monde le même jour. Joue chaque jour pour garder ta série, puis partage ta carte.',
+  g_daily:
+    'Une partie de {n} nuits avec tous les esprits : mêmes chansons, esprits et charmes pour tout le monde le même jour. Joue chaque jour pour garder ta série, puis partage ta carte.',
   g_controls_t: 'Commandes',
   k_mouse: 'Tactile / souris',
   k_swipe: 'Glisse à travers un esprit ; un tap marche aussi (sauf flèches)',

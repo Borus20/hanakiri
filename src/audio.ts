@@ -14,19 +14,145 @@ const MENU = {
   bpm: 72,
   // D yo: D E G A B
   chords: [
-    [50, 57, 62, 64], [47, 54, 59, 62], [43, 50, 55, 57], [45, 52, 57, 59],
-    [50, 57, 62, 64], [52, 59, 64, 66], [43, 50, 55, 59], [45, 52, 55, 57],
+    [50, 57, 62, 64],
+    [47, 54, 59, 62],
+    [43, 50, 55, 57],
+    [45, 52, 57, 59],
+    [50, 57, 62, 64],
+    [52, 59, 64, 66],
+    [43, 50, 55, 59],
+    [45, 52, 55, 57],
   ],
   bass: [38, 35, 31, 33, 38, 40, 31, 33],
   melody: [
-    74, _, 76, _, 79, _, _, _,    81, _, 79, 76, _, _, 74, _,
-    71, _, _, 74, _, _, 76, _,    74, _, _, _, _, _, _, _,
-    79, _, 81, _, 83, _, _, 81,   79, _, 76, _, _, _, _, _,
-    81, _, 79, _, 76, _, 74, _,   76, _, _, _, _, _, _, _,
-    74, _, 76, _, 79, _, _, _,    81, _, 83, 86, _, _, 83, _,
-    88, _, _, 86, _, _, 83, _,    81, _, _, _, 79, _, _, _,
-    79, _, 76, _, 74, _, 71, _,   74, _, _, 76, _, _, 79, _,
-    76, _, _, _, 74, _, _, _,     _, _, _, _, _, _, _, _,
+    74,
+    _,
+    76,
+    _,
+    79,
+    _,
+    _,
+    _,
+    81,
+    _,
+    79,
+    76,
+    _,
+    _,
+    74,
+    _,
+    71,
+    _,
+    _,
+    74,
+    _,
+    _,
+    76,
+    _,
+    74,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    79,
+    _,
+    81,
+    _,
+    83,
+    _,
+    _,
+    81,
+    79,
+    _,
+    76,
+    _,
+    _,
+    _,
+    _,
+    _,
+    81,
+    _,
+    79,
+    _,
+    76,
+    _,
+    74,
+    _,
+    76,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    74,
+    _,
+    76,
+    _,
+    79,
+    _,
+    _,
+    _,
+    81,
+    _,
+    83,
+    86,
+    _,
+    _,
+    83,
+    _,
+    88,
+    _,
+    _,
+    86,
+    _,
+    _,
+    83,
+    _,
+    81,
+    _,
+    _,
+    _,
+    79,
+    _,
+    _,
+    _,
+    79,
+    _,
+    76,
+    _,
+    74,
+    _,
+    71,
+    _,
+    74,
+    _,
+    _,
+    76,
+    _,
+    _,
+    79,
+    _,
+    76,
+    _,
+    _,
+    _,
+    74,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
+    _,
   ],
   arp: [0, 2, 1, 3, 2, 1, 3, 2],
 };
@@ -62,7 +188,9 @@ class Sound {
 
   unlock(): void {
     if (!this.ctx) {
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AC =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AC) return;
       const ctx = new AC({ latencyHint: 'interactive' });
       this.ctx = ctx;
@@ -157,7 +285,7 @@ class Sound {
     return buf;
   }
 
-  // ------------------------------------------------------------ music control
+  // music control
   playMenu(): void {
     if (this.mode === 'menu') return;
     this.mode = 'menu';
@@ -267,7 +395,7 @@ class Sound {
     void sx;
   }
 
-  // ------------------------------------------------------------ instruments
+  // instruments
   /** Plucked koto string: bright attack, quick filter fall, a tiny pitch sag. */
   koto(m: number, t: number, level: number, decay = 1.6, toMusic = false, bus?: AudioNode): void {
     const ctx = this.ctx;
@@ -517,7 +645,7 @@ class Sound {
     });
   }
 
-  // ------------------------------------------------------------ ambience: crickets, wind, a far bell
+  // ambience: crickets, wind, a far bell
   private startAmbience(): void {
     const ctx = this.ctx!;
     const n = ctx.createBufferSource();
@@ -544,6 +672,7 @@ class Sound {
     lfo.start();
     lfo2.start();
     this.wind = g;
+
     const loop = (): void => {
       if (!this.ctx) return;
       const t = this.ctx.currentTime + 0.05;
@@ -554,10 +683,12 @@ class Sound {
           const count = 2 + Math.floor(Math.random() * 3);
           for (let i = 0; i < count; i++) this.chirp(t + i * 0.07, f, 0.006 + Math.random() * 0.006);
         }
-        if (Math.random() < 0.04) this.chime(t + Math.random(), 0.012, 1300 + Math.random() * 900, this.ambBus);
+        if (Math.random() < 0.04)
+          this.chime(t + Math.random(), 0.012, 1300 + Math.random() * 900, this.ambBus);
       }
       this.ambTimer = window.setTimeout(loop, 500 + Math.random() * 900);
     };
+
     loop();
   }
 
@@ -588,7 +719,7 @@ class Sound {
     void this.ambTimer;
   }
 
-  // ------------------------------------------------------------ effects
+  // effects
   private now(): number {
     return this.ctx ? this.ctx.currentTime : 0;
   }
@@ -598,11 +729,21 @@ class Sound {
     if (!this.ctx) return;
     const t = this.now();
     const lvl = judge === 'good' ? 0.11 : judge === 'great' ? 0.15 : 0.18;
-    pitches.forEach((p, i) => this.koto(p + 12, t + i * 0.035, lvl, judge === 'good' ? 0.9 : 1.7, false, this.sfxBus));
+    pitches.forEach((p, i) =>
+      this.koto(p + 12, t + i * 0.035, lvl, judge === 'good' ? 0.9 : 1.7, false, this.sfxBus),
+    );
     this.swish(t, judge === 'perfect' || judge === 'golden' ? 0.14 : 0.09);
     if (judge === 'perfect') this.chime(t + 0.01, 0.022, mtof(pitches[0] + 24), this.sfxBus);
     if (judge === 'golden') {
-      for (let i = 0; i < 8; i++) this.koto(pitches[i % pitches.length] + 12 + Math.floor(i / 3) * 12, t + i * 0.05, 0.1, 1.4, false, this.sfxBus);
+      for (let i = 0; i < 8; i++)
+        this.koto(
+          pitches[i % pitches.length] + 12 + Math.floor(i / 3) * 12,
+          t + i * 0.05,
+          0.1,
+          1.4,
+          false,
+          this.sfxBus,
+        );
       this.chime(t + 0.1, 0.05, 2093, this.sfxBus);
     }
   }
@@ -716,7 +857,9 @@ class Sound {
     if (!this.ctx) return;
     const t = this.now();
     this.taiko(t, 0.3, this.sfxBus);
-    [74, 76, 79, 81, 83, 86].forEach((m, i) => this.koto(m, t + 0.1 + i * 0.08, 0.12, 1.8, false, this.sfxBus));
+    [74, 76, 79, 81, 83, 86].forEach((m, i) =>
+      this.koto(m, t + 0.1 + i * 0.08, 0.12, 1.8, false, this.sfxBus),
+    );
     this.chime(t + 0.6, 0.04, 1760, this.sfxBus);
   }
 
@@ -724,7 +867,9 @@ class Sound {
     if (!this.ctx) return;
     const t = this.now();
     this.gong(t, 0.18);
-    [62, 67, 69, 74, 79, 81, 86, 91].forEach((m, i) => this.koto(m, t + i * 0.09, 0.12, 2, false, this.sfxBus));
+    [62, 67, 69, 74, 79, 81, 86, 91].forEach((m, i) =>
+      this.koto(m, t + i * 0.09, 0.12, 2, false, this.sfxBus),
+    );
     for (let i = 0; i < 5; i++) this.chime(t + 0.8 + i * 0.12, 0.03, 1760 * Math.pow(2, i / 5), this.sfxBus);
   }
 

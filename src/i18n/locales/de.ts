@@ -141,9 +141,11 @@ export const de: Dict = {
   from_night: 'ab Nacht {n}',
 
   g_goal_t: 'Der Hain',
-  g_goal: 'In jeder Frühlingsnacht fliegen die Kagebana, Schattengeister, aus dem tausendjährigen Kirschbaum, um sein Licht zu stehlen. Schneide sie im Takt des Nachtlieds und halte die Blüten am Leben.',
+  g_goal:
+    'In jeder Frühlingsnacht fliegen die Kagebana, Schattengeister, aus dem tausendjährigen Kirschbaum, um sein Licht zu stehlen. Schneide sie im Takt des Nachtlieds und halte die Blüten am Leben.',
   g_cut_t: 'Schneiden',
-  g_cut: 'Jeder Geist fliegt mit einem schrumpfenden Ring an seinen Platz. Wische hindurch (oder tippe), wenn der Ring ihn berührt. Jeder Schnitt spielt den Ton des Geistes in der Melodie. Geister lassen sich erst schneiden, wenn sie angekommen sind.',
+  g_cut:
+    'Jeder Geist fliegt mit einem schrumpfenden Ring an seinen Platz. Wische hindurch (oder tippe), wenn der Ring ihn berührt. Jeder Schnitt spielt den Ton des Geistes in der Melodie. Geister lassen sich erst schneiden, wenn sie angekommen sind.',
   g_base: 'Punkte',
   g_spirits_t: 'Geister',
   g_score_t: 'Punkte',
@@ -151,19 +153,24 @@ export const de: Dict = {
   g_arrow: 'Pfeilmaske in richtiger Richtung: +{pct} %.',
   g_twin: 'Beide Zwillinge mit einem Strich: je +{n}.',
   g_koi: 'Goldener Koi: {n}, mal Multiplikator.',
-  g_storm: 'Perfekt füllt die Sturmleiste um {p}, Super um {g}. Ist sie voll, verdoppelt (×{x}) ein Blütensturm {beats} Schläge lang jeden Punkt.',
+  g_storm:
+    'Perfekt füllt die Sturmleiste um {p}, Super um {g}. Ist sie voll, verdoppelt (×{x}) ein Blütensturm {beats} Schläge lang jeden Punkt.',
   g_petals_t: 'Blätter',
-  g_petals: 'Du hast {n} Blätter. Ein durchgelassener Geist oder eine geschnittene heilige Laterne kostet eins. Sind alle weg, endet der Lauf.',
+  g_petals:
+    'Du hast {n} Blätter. Ein durchgelassener Geist oder eine geschnittene heilige Laterne kostet eins. Sind alle weg, endet der Lauf.',
   g_regrow: 'Alle {n} Combo wächst ein Blatt nach.',
   g_wrong: 'Eine Pfeilmaske in falscher Richtung zu schneiden bricht die Combo, kostet aber kein Blatt.',
   g_nights_t: 'Nächte',
-  g_nights: 'Eine Nacht ist ein Lied mit {beats} Schlägen. Die erste hat {bpm} BPM; jede Nacht kommen {step} BPM dazu, bis {max}. Neue Geister kommen in den oben genannten Nächten.',
+  g_nights:
+    'Eine Nacht ist ein Lied mit {beats} Schlägen. Die erste hat {bpm} BPM; jede Nacht kommen {step} BPM dazu, bis {max}. Neue Geister kommen in den oben genannten Nächten.',
   g_charms_t: 'Talismane',
-  g_charms: 'Nach jeder Nacht wählst du einen von drei Talismanen. Sie gelten den ganzen Lauf. Nur die Pflaumentusche bringt mehr Punkte (+{ink} %). Weitere Talismane schaltest du in späteren Nächten frei.',
+  g_charms:
+    'Nach jeder Nacht wählst du einen von drei Talismanen. Sie gelten den ganzen Lauf. Nur die Pflaumentusche bringt mehr Punkte (+{ink} %). Weitere Talismane schaltest du in späteren Nächten frei.',
   g_omens_t: 'Omen',
   g_omens: 'Ab Nacht {n} kann eine Nacht ein Omen bringen:',
   g_daily_t: 'Tagesrunde',
-  g_daily: 'Ein Lauf über {n} Nächte mit allen Geistern: dieselben Lieder, Geister und Talismane für alle am selben Tag. Spiele täglich, um deine Serie zu halten, und teile die Karte.',
+  g_daily:
+    'Ein Lauf über {n} Nächte mit allen Geistern: dieselben Lieder, Geister und Talismane für alle am selben Tag. Spiele täglich, um deine Serie zu halten, und teile die Karte.',
   g_controls_t: 'Steuerung',
   k_mouse: 'Touch / Maus',
   k_swipe: 'Durch einen Geist wischen oder ziehen; Tippen geht auch (nicht bei Pfeilen)',

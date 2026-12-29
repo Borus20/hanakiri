@@ -73,13 +73,25 @@ export class Brush {
       const a = Math.random() * Math.PI * 2;
       const v = (60 + Math.random() * 260) * speed;
       const max = 0.35 + Math.random() * 0.4;
-      this.sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: max, max, color: color ?? this.colors[2] });
+      this.sparks.push({
+        x,
+        y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v - 60,
+        life: max,
+        max,
+        color: color ?? this.colors[2],
+      });
     }
     if (this.sparks.length > 260) this.sparks.splice(0, this.sparks.length - 260);
   }
 
   splat(x: number, y: number, r: number, color: string, now: number): void {
-    const drops = Array.from({ length: 9 }, () => ({ a: Math.random() * Math.PI * 2, d: 0.6 + Math.random() * 1.2, s: 0.04 + Math.random() * 0.1 }));
+    const drops = Array.from({ length: 9 }, () => ({
+      a: Math.random() * Math.PI * 2,
+      d: 0.6 + Math.random() * 1.2,
+      s: 0.04 + Math.random() * 0.1,
+    }));
     this.splats.push({ x, y, t: now, r, color, drops });
     if (this.splats.length > 24) this.splats.shift();
   }
@@ -125,7 +137,13 @@ export class Brush {
       const grow = 0.8 + Math.min(1, k * 5) * 0.5;
       for (const d of s.drops) {
         g.beginPath();
-        g.arc(s.x + Math.cos(d.a) * s.r * d.d * grow, s.y + Math.sin(d.a) * s.r * d.d * grow + k * 10, s.r * d.s, 0, Math.PI * 2);
+        g.arc(
+          s.x + Math.cos(d.a) * s.r * d.d * grow,
+          s.y + Math.sin(d.a) * s.r * d.d * grow + k * 10,
+          s.r * d.s,
+          0,
+          Math.PI * 2,
+        );
         g.fill();
       }
     }
@@ -136,11 +154,13 @@ export class Brush {
     g.lineCap = 'round';
     g.lineJoin = 'round';
     const pts = this.trail;
+
     const layers: [number, string, number][] = [
       [26, this.colors[0], 0.18],
       [12, this.colors[0], 0.55],
       [4.5, this.colors[1], 1],
     ];
+
     for (const [w, col, a] of layers) {
       g.strokeStyle = col;
       for (let i = 1; i < pts.length; i++) {

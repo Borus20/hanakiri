@@ -120,6 +120,7 @@ export class PetalRain {
 
   private fall = 0;
   private drift = 0;
+
   update(dt: number, wind: number, storm: number): void {
     this.fall += dt * (0.9 + storm * 2.2);
     this.drift += dt * (0.35 + wind * 0.3 + storm * 3.2);
@@ -155,18 +156,36 @@ export class Bursts {
   private next = 0;
 
   constructor(n = 500) {
-    const mat = new THREE.MeshBasicMaterial({ vertexColors: false, side: THREE.DoubleSide, toneMapped: false });
+    const mat = new THREE.MeshBasicMaterial({
+      vertexColors: false,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    });
     this.mesh = new THREE.InstancedMesh(petalGeometry(0.12), mat, n);
     this.mesh.frustumCulled = false;
     for (let i = 0; i < n; i++) {
-      this.ps.push({ alive: false, p: new THREE.Vector3(), v: new THREE.Vector3(), r: new THREE.Euler(), w: new THREE.Vector3(), life: 0, max: 1, size: 1, ink: false });
+      this.ps.push({
+        alive: false,
+        p: new THREE.Vector3(),
+        v: new THREE.Vector3(),
+        r: new THREE.Euler(),
+        w: new THREE.Vector3(),
+        life: 0,
+        max: 1,
+        size: 1,
+        ink: false,
+      });
       this.m.makeScale(0, 0, 0);
       this.mesh.setMatrixAt(i, this.m);
       this.mesh.setColorAt(i, this.col.set(0, 0, 0));
     }
   }
 
-  emit(at: THREE.Vector3, n: number, opts: { speed?: number; dir?: THREE.Vector3; colors: THREE.Color[]; ink?: number; up?: number }): void {
+  emit(
+    at: THREE.Vector3,
+    n: number,
+    opts: { speed?: number; dir?: THREE.Vector3; colors: THREE.Color[]; ink?: number; up?: number },
+  ): void {
     for (let k = 0; k < n; k++) {
       const p = this.ps[this.next];
       const i = this.next;
@@ -174,7 +193,10 @@ export class Bursts {
       p.alive = true;
       p.p.copy(at);
       const sp = (opts.speed ?? 3) * (0.4 + Math.random() * 0.8);
-      p.v.set(Math.random() - 0.5, Math.random() - 0.3 + (opts.up ?? 0.4), Math.random() - 0.5).normalize().multiplyScalar(sp);
+      p.v
+        .set(Math.random() - 0.5, Math.random() - 0.3 + (opts.up ?? 0.4), Math.random() - 0.5)
+        .normalize()
+        .multiplyScalar(sp);
       if (opts.dir) p.v.addScaledVector(opts.dir, sp * 0.8);
       p.v.z *= 0.35; // keep bursts out of the lens: near the camera they blur into big blobs
       p.r.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
@@ -203,7 +225,10 @@ export class Bursts {
       p.v.y -= (p.ink ? 6 : 1.6) * dt;
       p.v.multiplyScalar(p.ink ? 0.99 : 0.965);
       p.p.addScaledVector(p.v, dt);
-      if (p.p.z > 4.6) { p.p.z = 4.6; p.v.z = Math.min(p.v.z, 0); }
+      if (p.p.z > 4.6) {
+        p.p.z = 4.6;
+        p.v.z = Math.min(p.v.z, 0);
+      }
       p.r.x += p.w.x * dt;
       p.r.y += p.w.y * dt;
       p.r.z += p.w.z * dt;

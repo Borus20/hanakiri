@@ -6,7 +6,8 @@ function siteMeta(env: Record<string, string>): Plugin {
   let play = '';
   if (raw) {
     // a typo here would mark the real site as an unofficial copy, so stop the build instead
-    if (!/^https:\/\/[^\s/]+\.[^\s/]+(\/[^\s?#]*)?$/.test(raw)) throw new Error(`VITE_PLAY_URL must look like https://example.com/hanakiri/ (got "${raw}")`);
+    if (!/^https:\/\/[^\s/]+\.[^\s/]+(\/[^\s?#]*)?$/.test(raw))
+      throw new Error(`VITE_PLAY_URL must look like https://example.com/hanakiri/ (got "${raw}")`);
     play = raw.replace(/\/*$/, '/');
   }
   return {

@@ -140,9 +140,11 @@ export const en = {
   from_night: 'from night {n}',
 
   g_goal_t: 'The grove',
-  g_goal: 'Every spring night the Kagebana, shadow spirits, fly out of the thousand-year cherry tree to steal its light. Cut them on the beat of the night song and keep the blossoms alive.',
+  g_goal:
+    'Every spring night the Kagebana, shadow spirits, fly out of the thousand-year cherry tree to steal its light. Cut them on the beat of the night song and keep the blossoms alive.',
   g_cut_t: 'Cutting',
-  g_cut: 'Each spirit flies to its spot with a shrinking ring. Swipe through it (or tap it) when the ring touches it. Each cut plays the spirit\'s note of the melody. Spirits can only be cut once they reach their spot.',
+  g_cut:
+    "Each spirit flies to its spot with a shrinking ring. Swipe through it (or tap it) when the ring touches it. Each cut plays the spirit's note of the melody. Spirits can only be cut once they reach their spot.",
   g_base: 'Points',
   g_spirits_t: 'Spirits',
   g_score_t: 'Score',
@@ -150,19 +152,24 @@ export const en = {
   g_arrow: 'Arrow mask cut the right way: +{pct}%.',
   g_twin: 'Both twins with one stroke: +{n} each.',
   g_koi: 'Golden koi: {n}, times the multiplier.',
-  g_storm: 'Perfect fills the storm gauge by {p}, Great by {g}. When it is full, a blossom storm doubles (×{x}) every point for {beats} beats.',
+  g_storm:
+    'Perfect fills the storm gauge by {p}, Great by {g}. When it is full, a blossom storm doubles (×{x}) every point for {beats} beats.',
   g_petals_t: 'Petals',
-  g_petals: 'You have {n} petals. A spirit that gets through, or a sacred lantern you cut, costs one. Lose them all and the run ends.',
+  g_petals:
+    'You have {n} petals. A spirit that gets through, or a sacred lantern you cut, costs one. Lose them all and the run ends.',
   g_regrow: 'Every {n} combo grows a petal back.',
   g_wrong: 'Cutting an arrow mask the wrong way breaks the combo but costs no petal.',
   g_nights_t: 'Nights',
-  g_nights: 'A night is one song of {beats} beats. The first is {bpm} BPM; each night adds {step} BPM, up to {max}. New spirits join on the nights listed above.',
+  g_nights:
+    'A night is one song of {beats} beats. The first is {bpm} BPM; each night adds {step} BPM, up to {max}. New spirits join on the nights listed above.',
   g_charms_t: 'Charms',
-  g_charms: 'After each night pick one of three charms. They last for the whole run. Plum ink is the only one that adds score (+{ink}%). More charms unlock as you reach later nights.',
+  g_charms:
+    'After each night pick one of three charms. They last for the whole run. Plum ink is the only one that adds score (+{ink}%). More charms unlock as you reach later nights.',
   g_omens_t: 'Omens',
   g_omens: 'From night {n}, a night may bring an omen:',
   g_daily_t: 'Daily',
-  g_daily: 'One run of {n} nights with every spirit, the same songs, spirits and charm offers for everyone on the same day. Play it every day to keep your streak, then share the card.',
+  g_daily:
+    'One run of {n} nights with every spirit, the same songs, spirits and charm offers for everyone on the same day. Play it every day to keep your streak, then share the card.',
   g_controls_t: 'Controls',
   k_mouse: 'Touch / mouse',
   k_swipe: 'Swipe or drag through a spirit; tap also works (not for arrows)',

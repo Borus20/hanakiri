@@ -23,7 +23,7 @@
 --   To review:      select * from hk_scores where flagged order by score desc;
 --   To approve one: update hk_scores set flagged = false where id = <id>;
 
--- ---------------------------------------------------------------- game constants (keep in sync)
+-- game constants (keep in sync)
 -- src/game/data.ts
 --   A night is one song: COUNT_IN 4 + 64 beats.  nightSeconds = 68 * 60 / bpm.
 --   Endless night n: bpm = min(150, 72 + 6 (n - 1)).   Daily night i (1..5): bpm = 92 + 8 (i - 1).
@@ -70,7 +70,7 @@ language sql immutable as $$ select greatest(b - a, 0) * hk_max_night() $$;
 create or replace function public.hk_today() returns int
 language sql stable as $$ select ((now() at time zone 'utc')::date - date '2026-01-01') + 1 $$;
 
--- ---------------------------------------------------------------- tables
+-- tables
 create table if not exists public.hk_runs (
   id          uuid        primary key default gen_random_uuid(),
   client_id   text        not null check (char_length(client_id) between 8 and 64),
@@ -106,7 +106,7 @@ create index if not exists hk_scores_mode_week_idx on public.hk_scores (mode, cr
 create index if not exists hk_scores_mode_score_idx on public.hk_scores (mode, score desc);
 create index if not exists hk_scores_country_idx on public.hk_scores (mode, country, score desc);
 
--- ---------------------------------------------------------------- access rules
+-- access rules
 alter table public.hk_runs enable row level security;   -- no policies: the browser can't touch runs at all
 alter table public.hk_scores enable row level security;
 
@@ -118,7 +118,7 @@ revoke all on public.hk_scores from anon, authenticated;
 grant select (id, mode, name, score, night, client_id, created_at, country) on public.hk_scores to anon, authenticated;
 grant select on public.hk_scores to service_role; -- for the backup job
 
--- ---------------------------------------------------------------- helpers
+-- helpers
 create or replace function public.hk_ip_hash() returns text
 language sql stable as $$
   select md5(coalesce(split_part(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ',', 1), '')
@@ -139,7 +139,7 @@ begin
   return null;
 end $$;
 
--- ---------------------------------------------------------------- 1. start a run
+-- 1. start a run
 create or replace function public.hk_start_run(p_client text, p_mode text default 'e') returns uuid
 language plpgsql security definer set search_path = public as $$
 declare
@@ -165,7 +165,7 @@ begin
   return v_id;
 end $$;
 
--- ---------------------------------------------------------------- 2. after every cleared night
+-- 2. after every cleared night
 create or replace function public.hk_checkpoint_run(p_run uuid, p_night int, p_score int) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -192,7 +192,7 @@ begin
    where id = p_run;
 end $$;
 
--- ---------------------------------------------------------------- 3. end of the run
+-- 3. end of the run
 -- p_stats: {"decisions": int, "rt": [signed timing offsets in ms], "untrusted": int, "webdriver": bool, "client": text}
 -- Returns {"status": "ok" | "review", "country": "JP" | null}.
 create or replace function public.hk_submit_score(p_run uuid, p_mode text, p_name text, p_score int, p_night int,

@@ -71,10 +71,16 @@ export function t(key: Key, params: Record<string, string | number> = {}): strin
 export function fmtDate(d: Date): string {
   if (current.rtl) {
     // Latin digits, isolated left-to-right so "12/16/2026" doesn't get scrambled by the bidi algorithm.
-    const s = new Intl.DateTimeFormat(`${current.bcp47}-u-nu-latn`, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(d);
+    const s = new Intl.DateTimeFormat(`${current.bcp47}-u-nu-latn`, {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(d);
     return `⁦${s.replace(/[‎‏؜]/g, '')}⁩`;
   }
-  return new Intl.DateTimeFormat(current.bcp47, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(d);
+  return new Intl.DateTimeFormat(current.bcp47, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(
+    d,
+  );
 }
 
 export function fmtNum(n: number): string {

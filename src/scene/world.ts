@@ -5,7 +5,17 @@
 import * as THREE from 'three';
 import type { Night } from '../game/chart';
 import type { LiveNote } from '../game/session';
-import { LanternStrings, makeFireflies, makeGate, makeGround, makeMountains, makePond, makeSky, makeStoneLantern, sky } from './env';
+import {
+  LanternStrings,
+  makeFireflies,
+  makeGate,
+  makeGround,
+  makeMountains,
+  makePond,
+  makeSky,
+  makeStoneLantern,
+  sky,
+} from './env';
 import { Bursts, PetalRain } from './petals';
 import { Post } from './post';
 import { common } from './shaders';
@@ -15,19 +25,60 @@ import { makeTree } from './tree';
 export type Quality = 'high' | 'medium' | 'low';
 
 interface Palette {
-  top: string; mid: string; horizon: string; fog: string; moon: string; skyAmb: string; groundAmb: string;
+  top: string;
+  mid: string;
+  horizon: string;
+  fog: string;
+  moon: string;
+  skyAmb: string;
+  groundAmb: string;
 }
+
 const PALETTES: Palette[] = [
   // dusk
-  { top: '#241a52', mid: '#8a4a88', horizon: '#ffb0a8', fog: '#6a4070', moon: '#ffd9ec', skyAmb: '#6a4a86', groundAmb: '#36203c' },
+  {
+    top: '#241a52',
+    mid: '#8a4a88',
+    horizon: '#ffb0a8',
+    fog: '#6a4070',
+    moon: '#ffd9ec',
+    skyAmb: '#6a4a86',
+    groundAmb: '#36203c',
+  },
   // night
-  { top: '#0b0820', mid: '#33205c', horizon: '#b8679c', fog: '#2c1b45', moon: '#d6c4ff', skyAmb: '#43306e', groundAmb: '#22142e' },
+  {
+    top: '#0b0820',
+    mid: '#33205c',
+    horizon: '#b8679c',
+    fog: '#2c1b45',
+    moon: '#d6c4ff',
+    skyAmb: '#43306e',
+    groundAmb: '#22142e',
+  },
   // deep night
-  { top: '#04040f', mid: '#18143a', horizon: '#7a4a9a', fog: '#1c1838', moon: '#bcd0ff', skyAmb: '#2e2a62', groundAmb: '#16102a' },
+  {
+    top: '#04040f',
+    mid: '#18143a',
+    horizon: '#7a4a9a',
+    fog: '#1c1838',
+    moon: '#bcd0ff',
+    skyAmb: '#2e2a62',
+    groundAmb: '#16102a',
+  },
 ];
-const STORM: Palette = { top: '#1e0830', mid: '#802a6a', horizon: '#ff9ec8', fog: '#4e1c4a', moon: '#ffd6ec', skyAmb: '#7a3a80', groundAmb: '#3a1438' };
 
-const REDUCED_MOTION = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STORM: Palette = {
+  top: '#1e0830',
+  mid: '#802a6a',
+  horizon: '#ff9ec8',
+  fog: '#4e1c4a',
+  moon: '#ffd6ec',
+  skyAmb: '#7a3a80',
+  groundAmb: '#3a1438',
+};
+
+const REDUCED_MOTION =
+  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const CAM_PLAY = { pos: new THREE.Vector3(0, 2.1, 8), look: new THREE.Vector3(0, 2.65, -10) };
 const PLANE_Z = 2.5;
@@ -62,10 +113,23 @@ export class World {
   private clock = 0;
   private w = 1;
   private h = 1;
-  private pal = { top: new THREE.Color(), mid: new THREE.Color(), horizon: new THREE.Color(), fog: new THREE.Color(), moon: new THREE.Color(), skyAmb: new THREE.Color(), groundAmb: new THREE.Color() };
+  private pal = {
+    top: new THREE.Color(),
+    mid: new THREE.Color(),
+    horizon: new THREE.Color(),
+    fog: new THREE.Color(),
+    moon: new THREE.Color(),
+    skyAmb: new THREE.Color(),
+    groundAmb: new THREE.Color(),
+  };
 
   constructor(canvas: HTMLCanvasElement) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false,
+      powerPreference: 'high-performance',
+      stencil: false,
+    });
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.autoClear = true;
     this.renderer.setClearColor('#0a0616');
@@ -88,9 +152,16 @@ export class World {
     // side trees along the path
     const sideSpots: [number, number, number, number][] = [
       // kept clear of the torii's silhouette from the play camera, so the whole gate stays in view
-      [-10.5, -7, 7, 21], [11, -9, 7.5, 22], [-13.5, -18, 9, 23], [14, -24, 9, 24], [-15, -31, 10, 25], [16, -37, 11, 26],
-      [-20, -14, 9, 27], [21, -18, 10, 28],
+      [-10.5, -7, 7, 21],
+      [11, -9, 7.5, 22],
+      [-13.5, -18, 9, 23],
+      [14, -24, 9, 24],
+      [-15, -31, 10, 25],
+      [16, -37, 11, 26],
+      [-20, -14, 9, 27],
+      [21, -18, 10, 28],
     ];
+
     for (const [x, z, hgt, seed] of sideSpots) {
       const t = makeTree({ seed, height: hgt, depth: 4, spread: 1.25, flowers: 6, puffScale: hgt * 0.11 });
       t.group.position.set(x, 0, z);
@@ -150,11 +221,19 @@ export class World {
       S.add(t.mesh);
     }
 
-    this.layout = { rangeX: 1, rangeY: 1, r: 0.25, planeZ: PLANE_Z, center: new THREE.Vector3(0, 2.4, PLANE_Z), spawn, gale: false };
+    this.layout = {
+      rangeX: 1,
+      rangeY: 1,
+      r: 0.25,
+      planeZ: PLANE_Z,
+      center: new THREE.Vector3(0, 2.4, PLANE_Z),
+      spawn,
+      gale: false,
+    };
     this.applyPalette(true);
   }
 
-  // ---------------------------------------------------------------- sizing & quality
+  // sizing & quality
   resize(w: number, h: number): void {
     this.w = w;
     this.h = h;
@@ -163,7 +242,10 @@ export class World {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     const maxPx = this.quality === 'high' ? 2.1e6 : this.quality === 'medium' ? 1.25e6 : 0.75e6;
-    let dpr = Math.min(window.devicePixelRatio || 1, this.quality === 'high' ? 1.75 : this.quality === 'medium' ? 1.35 : 1);
+    let dpr = Math.min(
+      window.devicePixelRatio || 1,
+      this.quality === 'high' ? 1.75 : this.quality === 'medium' ? 1.35 : 1,
+    );
     if (w * h * dpr * dpr > maxPx) dpr = Math.sqrt(maxPx / (w * h));
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
@@ -189,7 +271,11 @@ export class World {
 
   setQuality(q: Quality): void {
     this.quality = q;
-    this.post.settings = { bloom: q !== 'low', dof: q === 'high', msaa: q === 'high' ? 4 : q === 'medium' ? 2 : 0 };
+    this.post.settings = {
+      bloom: q !== 'low',
+      dof: q === 'high',
+      msaa: q === 'high' ? 4 : q === 'medium' ? 2 : 0,
+    };
     this.rain.setCount(q === 'high' ? 2600 : q === 'medium' ? 1500 : 700);
     this.resize(this.w, this.h);
   }
@@ -202,13 +288,14 @@ export class World {
   }
 
   private v = new THREE.Vector3();
+
   /** World -> CSS pixels. */
   project(p: THREE.Vector3): { x: number; y: number; behind: boolean } {
     this.v.copy(p).project(this.camera);
     return { x: (this.v.x * 0.5 + 0.5) * this.w, y: (-this.v.y * 0.5 + 0.5) * this.h, behind: this.v.z > 1 };
   }
 
-  // ---------------------------------------------------------------- mood
+  // mood
   setMode(m: 'menu' | 'play'): void {
     this.mode = m;
   }
@@ -251,9 +338,13 @@ export class World {
     const f = this.phase - i;
     const A = PALETTES[i];
     const B = PALETTES[Math.min(2, i + 1)];
+
     const set = (c: THREE.Color, a: string, b: string, s: string): void => {
-      c.set(a).lerp(new THREE.Color(b), f).lerp(new THREE.Color(s), this.storm * 0.55);
+      c.set(a)
+        .lerp(new THREE.Color(b), f)
+        .lerp(new THREE.Color(s), this.storm * 0.55);
     };
+
     const P = this.pal;
     set(P.top, A.top, B.top, STORM.top);
     set(P.mid, A.mid, B.mid, STORM.mid);
@@ -273,7 +364,7 @@ export class World {
     void snap;
   }
 
-  // ---------------------------------------------------------------- spirits
+  // spirits
   private viewFor(n: LiveNote): SpiritView | LanternView | KoiView | null {
     const have = this.byNote.get(n.id);
     if (have) return have;
@@ -303,11 +394,21 @@ export class World {
     const v = this.byNote.get(n.id);
     const at = notePos(n, now, this.night!, this.layout, new THREE.Vector3());
     const big = judge === 'perfect' || judge === 'golden';
-    const cols = n.kind === 'koi'
-      ? [new THREE.Color('#ffd060').multiplyScalar(3), new THREE.Color('#fff0b0').multiplyScalar(2.5)]
-      : [new THREE.Color('#ff8ac0').multiplyScalar(big ? 1.6 : 1.1), new THREE.Color('#ffd6e8').multiplyScalar(big ? 1.3 : 0.95), new THREE.Color('#ff5fa8').multiplyScalar(1.2)];
+    const cols =
+      n.kind === 'koi'
+        ? [new THREE.Color('#ffd060').multiplyScalar(3), new THREE.Color('#fff0b0').multiplyScalar(2.5)]
+        : [
+            new THREE.Color('#ff8ac0').multiplyScalar(big ? 1.6 : 1.1),
+            new THREE.Color('#ffd6e8').multiplyScalar(big ? 1.3 : 0.95),
+            new THREE.Color('#ff5fa8').multiplyScalar(1.2),
+          ];
     const dir = new THREE.Vector3(Math.cos(angle), Math.sin(angle), 0);
-    this.bursts.emit(at, n.kind === 'koi' ? 60 : big ? 18 : 12, { speed: big ? 4 : 3, dir, colors: cols, ink: n.kind === 'koi' ? 0 : 0.18 });
+    this.bursts.emit(at, n.kind === 'koi' ? 60 : big ? 18 : 12, {
+      speed: big ? 4 : 3,
+      dir,
+      colors: cols,
+      ink: n.kind === 'koi' ? 0 : 0.18,
+    });
     if (v instanceof SpiritView) {
       if (n.state === 'cracked') {
         // first hit on an oni: a flash, the mask cracks, it recoils
@@ -327,7 +428,11 @@ export class World {
     const v = this.byNote.get(n.id);
     if (v instanceof LanternView) v.cutT = now;
     const at = notePos(n, now, this.night!, this.layout, new THREE.Vector3());
-    this.bursts.emit(at, 30, { speed: 3, colors: [new THREE.Color('#ff7a30').multiplyScalar(3), new THREE.Color('#ffd080').multiplyScalar(2)], ink: 0.5 });
+    this.bursts.emit(at, 30, {
+      speed: 3,
+      colors: [new THREE.Color('#ff7a30').multiplyScalar(3), new THREE.Color('#ffd080').multiplyScalar(2)],
+      ink: 0.5,
+    });
     this.hurt();
   }
 
@@ -363,7 +468,11 @@ export class World {
         v.root.position.copy(pos);
         v.update(now);
         if (v.cutT < 0 && Math.random() < 0.3) {
-          this.bursts.emit(pos, 1, { speed: 0.6, colors: [new THREE.Color('#ffd060').multiplyScalar(3)], up: 0.2 });
+          this.bursts.emit(pos, 1, {
+            speed: 0.6,
+            colors: [new THREE.Color('#ffd060').multiplyScalar(3)],
+            up: 0.2,
+          });
         }
         continue;
       }
@@ -379,7 +488,10 @@ export class World {
       const fadeIn = THREE.MathUtils.clamp(u * 5, 0, 1);
       let op = fadeIn;
       if (n.kind === 'ghost' && !this.ghostSight) {
-        if (u > 0.4 && u < 0.84) op *= THREE.MathUtils.clamp(1 - (u - 0.4) / 0.08, 0, 1) + THREE.MathUtils.clamp((u - 0.76) / 0.08, 0, 1);
+        if (u > 0.4 && u < 0.84)
+          op *=
+            THREE.MathUtils.clamp(1 - (u - 0.4) / 0.08, 0, 1) +
+            THREE.MathUtils.clamp((u - 0.76) / 0.08, 0, 1);
       }
       if (v.cutT >= 0) {
         // split halves drift apart and dissolve
@@ -393,7 +505,11 @@ export class World {
         notePos(n, v.cutT, night, L, pos);
         v.root.position.copy(pos);
         for (const hf of [v.a, v.b]) {
-          hf.group.position.set(hf.vel.x * dt * 0.9 / v.root.scale.x, (hf.vel.y * dt * 0.9 - 4 * dt * dt) / v.root.scale.x, 0);
+          hf.group.position.set(
+            (hf.vel.x * dt * 0.9) / v.root.scale.x,
+            (hf.vel.y * dt * 0.9 - 4 * dt * dt) / v.root.scale.x,
+            0,
+          );
           hf.group.rotation.z = hf.spin * dt;
           hf.set(1 - k * 0.3, Math.min(1, k * 1.15), Math.max(0, 1 - k * 4));
         }
@@ -416,7 +532,8 @@ export class World {
       const target = n.state === 'cracked' && n.t2 !== undefined ? n.t2 : n.t;
       const span = n.state === 'cracked' && n.t2 !== undefined ? n.t2 - n.t : ap;
       const p = 1 - (target - now) / span;
-      let ringOp = THREE.MathUtils.clamp((p - 0.22) * 4, 0, 1) * THREE.MathUtils.clamp(1 - (now - target) / 0.18, 0, 1);
+      let ringOp =
+        THREE.MathUtils.clamp((p - 0.22) * 4, 0, 1) * THREE.MathUtils.clamp(1 - (now - target) / 0.18, 0, 1);
       if (n.kind === 'ghost' && !this.ghostSight && u > 0.4 && u < 0.84) ringOp *= op;
       v.ring.visible = ringOp > 0.01;
       if (v.ring.visible) {
@@ -454,7 +571,7 @@ export class World {
 
   ghostSight = false;
 
-  // ---------------------------------------------------------------- frame
+  // frame
   update(dt: number, game: { now: number; notes: LiveNote[]; night: Night } | null): void {
     this.clock += dt;
     common.uTime.value = this.clock;
@@ -468,7 +585,11 @@ export class World {
     let tp: THREE.Vector3;
     let tl: THREE.Vector3;
     if (this.mode === 'menu') {
-      tp = new THREE.Vector3(Math.sin(t * 0.06) * 4.5, 3.4 + Math.sin(t * 0.11) * 0.5, 11 + Math.cos(t * 0.06) * 2);
+      tp = new THREE.Vector3(
+        Math.sin(t * 0.06) * 4.5,
+        3.4 + Math.sin(t * 0.11) * 0.5,
+        11 + Math.cos(t * 0.06) * 2,
+      );
       tl = new THREE.Vector3(Math.sin(t * 0.05) * 2, 7.5, -30);
     } else {
       tp = CAM_PLAY.pos.clone();

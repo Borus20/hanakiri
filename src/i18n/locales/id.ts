@@ -141,9 +141,11 @@ export const id: Dict = {
   from_night: 'mulai malam {n}',
 
   g_goal_t: 'Hutan sakura',
-  g_goal: 'Setiap malam musim semi, Kagebana, roh bayangan, terbang keluar dari pohon sakura berusia seribu tahun untuk mencuri cahayanya. Tebas mereka mengikuti ketukan lagu malam dan jaga bunganya tetap hidup.',
+  g_goal:
+    'Setiap malam musim semi, Kagebana, roh bayangan, terbang keluar dari pohon sakura berusia seribu tahun untuk mencuri cahayanya. Tebas mereka mengikuti ketukan lagu malam dan jaga bunganya tetap hidup.',
   g_cut_t: 'Menebas',
-  g_cut: 'Setiap roh terbang ke tempatnya dengan cincin yang menyusut. Usap melewatinya (atau ketuk) saat cincin menyentuhnya. Setiap tebasan memainkan nada roh itu di melodi. Roh baru bisa ditebas setelah tiba di tempatnya.',
+  g_cut:
+    'Setiap roh terbang ke tempatnya dengan cincin yang menyusut. Usap melewatinya (atau ketuk) saat cincin menyentuhnya. Setiap tebasan memainkan nada roh itu di melodi. Roh baru bisa ditebas setelah tiba di tempatnya.',
   g_base: 'Poin',
   g_spirits_t: 'Roh',
   g_score_t: 'Skor',
@@ -151,19 +153,24 @@ export const id: Dict = {
   g_arrow: 'Topeng panah ditebas searah: +{pct}%.',
   g_twin: 'Kedua kembar dalam satu tebasan: masing-masing +{n}.',
   g_koi: 'Koi emas: {n}, dikali pengali.',
-  g_storm: 'Sempurna mengisi meter badai {p}, Hebat {g}. Saat penuh, badai bunga melipatgandakan (×{x}) setiap poin selama {beats} ketukan.',
+  g_storm:
+    'Sempurna mengisi meter badai {p}, Hebat {g}. Saat penuh, badai bunga melipatgandakan (×{x}) setiap poin selama {beats} ketukan.',
   g_petals_t: 'Kelopak',
-  g_petals: 'Kamu punya {n} kelopak. Roh yang lolos, atau lentera suci yang ditebas, memakan satu. Habis semua, permainan berakhir.',
+  g_petals:
+    'Kamu punya {n} kelopak. Roh yang lolos, atau lentera suci yang ditebas, memakan satu. Habis semua, permainan berakhir.',
   g_regrow: 'Setiap {n} kombo menumbuhkan satu kelopak.',
   g_wrong: 'Menebas topeng panah terbalik memutus kombo tapi tidak memakan kelopak.',
   g_nights_t: 'Malam',
-  g_nights: 'Satu malam adalah satu lagu {beats} ketukan. Malam pertama {bpm} BPM; tiap malam bertambah {step} BPM, sampai {max}. Roh baru muncul di malam yang tertulis di atas.',
+  g_nights:
+    'Satu malam adalah satu lagu {beats} ketukan. Malam pertama {bpm} BPM; tiap malam bertambah {step} BPM, sampai {max}. Roh baru muncul di malam yang tertulis di atas.',
   g_charms_t: 'Jimat',
-  g_charms: 'Setelah tiap malam pilih satu dari tiga jimat. Efeknya bertahan sepanjang permainan. Hanya tinta plum yang menambah skor (+{ink}%). Jimat lain terbuka saat kamu mencapai malam yang lebih jauh.',
+  g_charms:
+    'Setelah tiap malam pilih satu dari tiga jimat. Efeknya bertahan sepanjang permainan. Hanya tinta plum yang menambah skor (+{ink}%). Jimat lain terbuka saat kamu mencapai malam yang lebih jauh.',
   g_omens_t: 'Pertanda',
   g_omens: 'Mulai malam {n}, sebuah malam bisa membawa pertanda:',
   g_daily_t: 'Harian',
-  g_daily: 'Satu permainan {n} malam dengan semua roh: lagu, roh, dan jimat yang sama untuk semua orang di hari yang sama. Main setiap hari untuk menjaga runtunan, lalu bagikan kartunya.',
+  g_daily:
+    'Satu permainan {n} malam dengan semua roh: lagu, roh, dan jimat yang sama untuk semua orang di hari yang sama. Main setiap hari untuk menjaga runtunan, lalu bagikan kartunya.',
   g_controls_t: 'Kontrol',
   k_mouse: 'Sentuh / mouse',
   k_swipe: 'Usap atau seret melewati roh; ketuk juga bisa (kecuali panah)',

@@ -141,9 +141,11 @@ export const tr: Dict = {
   from_night: 'gece {n}’den itibaren',
 
   g_goal_t: 'Koru',
-  g_goal: 'Her bahar gecesi gölge ruhlar Kagebana, bin yıllık kiraz ağacından ışığını çalmaya gelir. Onları gece şarkısının ritminde kes ve çiçekleri yaşat.',
+  g_goal:
+    'Her bahar gecesi gölge ruhlar Kagebana, bin yıllık kiraz ağacından ışığını çalmaya gelir. Onları gece şarkısının ritminde kes ve çiçekleri yaşat.',
   g_cut_t: 'Kesmek',
-  g_cut: 'Her ruh küçülen bir halkayla yerine uçar. Halka ona değdiğinde içinden kaydır (ya da dokun). Her kesik melodide o ruhun notasını çalar. Ruhlar ancak yerlerine varınca kesilebilir.',
+  g_cut:
+    'Her ruh küçülen bir halkayla yerine uçar. Halka ona değdiğinde içinden kaydır (ya da dokun). Her kesik melodide o ruhun notasını çalar. Ruhlar ancak yerlerine varınca kesilebilir.',
   g_base: 'Puan',
   g_spirits_t: 'Ruhlar',
   g_score_t: 'Puanlama',
@@ -151,19 +153,24 @@ export const tr: Dict = {
   g_arrow: 'Doğru yönde kesilen oklu maske: +%{pct}.',
   g_twin: 'İki ikiz tek darbede: her biri +{n}.',
   g_koi: 'Altın koi: {n}, çarpanla birlikte.',
-  g_storm: 'Kusursuz fırtına göstergesini {p}, Harika {g} doldurur. Dolunca bir çiçek fırtınası {beats} vuruş boyunca her puanı ×{x} yapar.',
+  g_storm:
+    'Kusursuz fırtına göstergesini {p}, Harika {g} doldurur. Dolunca bir çiçek fırtınası {beats} vuruş boyunca her puanı ×{x} yapar.',
   g_petals_t: 'Yapraklar',
-  g_petals: '{n} yaprağın var. Geçip giden bir ruh ya da kesilen kutsal fener bir yaprak götürür. Hepsini kaybedersen oyun biter.',
+  g_petals:
+    '{n} yaprağın var. Geçip giden bir ruh ya da kesilen kutsal fener bir yaprak götürür. Hepsini kaybedersen oyun biter.',
   g_regrow: 'Her {n} kombo bir yaprağı geri büyütür.',
   g_wrong: 'Oklu maskeyi ters kesmek komboyu bozar ama yaprak götürmez.',
   g_nights_t: 'Geceler',
-  g_nights: 'Bir gece {beats} vuruşluk bir şarkıdır. İlki {bpm} BPM; her gece {step} BPM eklenir, en çok {max}. Yeni ruhlar yukarıda yazan gecelerde gelir.',
+  g_nights:
+    'Bir gece {beats} vuruşluk bir şarkıdır. İlki {bpm} BPM; her gece {step} BPM eklenir, en çok {max}. Yeni ruhlar yukarıda yazan gecelerde gelir.',
   g_charms_t: 'Tılsımlar',
-  g_charms: 'Her geceden sonra üç tılsımdan birini seç. Oyun boyunca sürerler. Yalnızca erik mürekkebi puan ekler (+%{ink}). İleri gecelere ulaştıkça yeni tılsımlar açılır.',
+  g_charms:
+    'Her geceden sonra üç tılsımdan birini seç. Oyun boyunca sürerler. Yalnızca erik mürekkebi puan ekler (+%{ink}). İleri gecelere ulaştıkça yeni tılsımlar açılır.',
   g_omens_t: 'Alametler',
   g_omens: 'Gece {n}’den itibaren bir gece alamet getirebilir:',
   g_daily_t: 'Günlük',
-  g_daily: 'Tüm ruhlarla {n} gecelik tek oyun: aynı gün herkese aynı şarkılar, ruhlar ve tılsımlar. Serini korumak için her gün oyna ve kartını paylaş.',
+  g_daily:
+    'Tüm ruhlarla {n} gecelik tek oyun: aynı gün herkese aynı şarkılar, ruhlar ve tılsımlar. Serini korumak için her gün oyna ve kartını paylaş.',
   g_controls_t: 'Kontroller',
   k_mouse: 'Dokunmatik / fare',
   k_swipe: 'Ruhun içinden kaydır ya da sürükle; dokunmak da olur (oklar hariç)',

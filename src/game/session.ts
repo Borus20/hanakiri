@@ -3,9 +3,29 @@
  */
 import { makeNight, type Night, type Note } from './chart';
 import {
-  BLADES, CHARMS, CHARM_VALUES, DAILY_NIGHTS, DIR_BONUS, FEVER, GOLDEN_POINTS, INK_MULT, MAX_PETALS, POINTS,
-  REGROW_CRANE, REGROW_EVERY, TWIN_BONUS, WINDOW, bpmFor, goodWindow, dailyBpm, dailyLevel, multFor, rating,
-  type CharmId, type Judge, type Omen,
+  BLADES,
+  CHARMS,
+  CHARM_VALUES,
+  DAILY_NIGHTS,
+  DIR_BONUS,
+  FEVER,
+  GOLDEN_POINTS,
+  INK_MULT,
+  MAX_PETALS,
+  POINTS,
+  REGROW_CRANE,
+  REGROW_EVERY,
+  TWIN_BONUS,
+  WINDOW,
+  bpmFor,
+  goodWindow,
+  dailyBpm,
+  dailyLevel,
+  multFor,
+  rating,
+  type CharmId,
+  type Judge,
+  type Omen,
 } from './data';
 import { Rng, hashString } from './rng';
 
@@ -46,7 +66,18 @@ export interface HitResult {
 }
 
 const emptyStats = (omen: Omen | null): NightStats => ({
-  perfect: 0, great: 0, good: 0, miss: 0, wrong: 0, lanterns: 0, koi: 0, total: 0, score: 0, maxCombo: 0, failed: false, omen,
+  perfect: 0,
+  great: 0,
+  good: 0,
+  miss: 0,
+  wrong: 0,
+  lanterns: 0,
+  koi: 0,
+  total: 0,
+  score: 0,
+  maxCombo: 0,
+  failed: false,
+  omen,
 });
 
 export function dailySeed(day: number): number {
@@ -106,7 +137,16 @@ export class Run {
     });
     this.notes = this.night.notes.map((n) => ({ ...n, state: 'pending' as NoteState }));
     this.stats.push(emptyStats(this.night.omen));
-    this.cur.total = this.notes.reduce((s, n) => s + (n.kind === 'lantern' || n.kind === 'koi' ? 0 : n.kind === 'oni' && !this.charms.has('tsuba') ? 2 : 1), 0);
+    this.cur.total = this.notes.reduce(
+      (s, n) =>
+        s +
+        (n.kind === 'lantern' || n.kind === 'koi'
+          ? 0
+          : n.kind === 'oni' && !this.charms.has('tsuba')
+            ? 2
+            : 1),
+      0,
+    );
     this.foxUsed = false;
     this.feverUntil = 0;
     return this.night;
@@ -116,7 +156,7 @@ export class Run {
     this.curve.push(this.score);
   }
 
-  // ---------------------------------------------------------------- windows & helpers
+  // windows & helpers
   windowScale(): number {
     return this.charms.has('moon') ? 1 + CHARM_VALUES.moon / 100 : 1;
   }
@@ -160,7 +200,7 @@ export class Run {
     return false;
   }
 
-  // ---------------------------------------------------------------- outcomes
+  // outcomes
   /**
    * A stroke cut a spirit. `dirOk` only matters for arrow masks; `twinBoth` = its twin went in the same stroke.
    */
@@ -178,7 +218,15 @@ export class Run {
       this.score += pts;
       this.cur.score += pts;
       this.startFever(now);
-      return { judge: 'golden', points: pts, combo: this.combo, mult, feverStarted: true, regrew: false, offset };
+      return {
+        judge: 'golden',
+        points: pts,
+        combo: this.combo,
+        mult,
+        feverStarted: true,
+        regrew: false,
+        offset,
+      };
     }
     let judge: Judge = this.judgeOf(offset) ?? 'good';
     if (n.kind === 'arrow' && !dirOk) {
@@ -264,8 +312,15 @@ export class Run {
   totals(): NightStats {
     const t = emptyStats(null);
     for (const s of this.stats) {
-      t.perfect += s.perfect; t.great += s.great; t.good += s.good; t.miss += s.miss; t.wrong += s.wrong;
-      t.lanterns += s.lanterns; t.koi += s.koi; t.total += s.total; t.score += s.score;
+      t.perfect += s.perfect;
+      t.great += s.great;
+      t.good += s.good;
+      t.miss += s.miss;
+      t.wrong += s.wrong;
+      t.lanterns += s.lanterns;
+      t.koi += s.koi;
+      t.total += s.total;
+      t.score += s.score;
       t.maxCombo = Math.max(t.maxCombo, s.maxCombo);
     }
     return t;
@@ -276,11 +331,13 @@ export class Run {
     return this.stats.filter((s) => !s.failed).length;
   }
 
-  // ---------------------------------------------------------------- charms
+  // charms
   /** Three charms to choose from after a night; seeded, so the daily offers the same to everyone. */
   offerCharms(unlockedNight: number): CharmId[] {
     const rng = new Rng(hashString(`${this.seed}:charms:${this.nightIndex}`));
-    const pool = CHARMS.filter((c) => (this.mode === 'daily' || c.unlock <= unlockedNight) && (c.repeat || !this.charms.has(c.id)))
+    const pool = CHARMS.filter(
+      (c) => (this.mode === 'daily' || c.unlock <= unlockedNight) && (c.repeat || !this.charms.has(c.id)),
+    )
       .filter((c) => c.id !== 'blossom' || this.petals < MAX_PETALS)
       .map((c) => c.id);
     rng.shuffle(pool);
@@ -292,15 +349,23 @@ export class Run {
     else this.charms.add(id);
   }
 
-  // ---------------------------------------------------------------- sharing
+  // sharing
   shareText(url: string, num: (n: number) => string): string {
-    const head = this.mode === 'daily' ? `HANAKIRI 🌸 Daily #${this.day}` : `HANAKIRI 🌸 Night ${this.nightIndex}`;
+    const head =
+      this.mode === 'daily' ? `HANAKIRI 🌸 Daily #${this.day}` : `HANAKIRI 🌸 Night ${this.nightIndex}`;
     const row = this.stats.map((s) => rating(this.accuracy(s), s.failed)).join('');
     const pad = this.mode === 'daily' ? '▫️'.repeat(Math.max(0, DAILY_NIGHTS - this.stats.length)) : '';
     const t = this.totals();
     const judged = t.perfect + t.great + t.good + t.miss + t.wrong;
     const perf = judged ? Math.round((t.perfect / judged) * 100) : 0;
-    return [head, row + pad, `✨ ${num(this.score)} · 🔥 ${t.maxCombo} · 🎯 ${perf}%${t.koi ? ` · 🎏${t.koi}` : ''}`, url].filter(Boolean).join('\n');
+    return [
+      head,
+      row + pad,
+      `✨ ${num(this.score)} · 🔥 ${t.maxCombo} · 🎯 ${perf}%${t.koi ? ` · 🎏${t.koi}` : ''}`,
+      url,
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
 }
 

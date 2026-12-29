@@ -7,22 +7,60 @@ import { sfx } from './audio';
 import { PLAY_URL, isOfficialHost } from './config';
 import type { Night } from './game/chart';
 import {
-  BLADES, CHARMS, CHARM_DESC, CHARM_NAME, CHARM_VALUES, DAILY_NIGHTS, FEVER, KIND_HINT, KIND_ICON, KIND_NAME, MAX_PETALS,
-  MULT_AT, OMEN_HINT, OMEN_ICON, OMEN_NAME, REGROW_CRANE, REGROW_EVERY, dayNumber, goodWindow, multFor, rating,
-  type CharmId, type Kind,
+  BLADES,
+  CHARMS,
+  CHARM_DESC,
+  CHARM_NAME,
+  CHARM_VALUES,
+  DAILY_NIGHTS,
+  FEVER,
+  KIND_HINT,
+  KIND_ICON,
+  KIND_NAME,
+  MAX_PETALS,
+  MULT_AT,
+  OMEN_HINT,
+  OMEN_ICON,
+  OMEN_NAME,
+  REGROW_CRANE,
+  REGROW_EVERY,
+  dayNumber,
+  goodWindow,
+  multFor,
+  rating,
+  type CharmId,
+  type Kind,
 } from './game/data';
 import { Run, bladeUnlocked, dailySeed, type HitResult, type LiveNote } from './game/session';
 import { fmtNum, t } from './i18n';
-import { beginRun, checkpoint, cleanName, fetchTop, flushPending, modeKey, online, rankFor, submitScore } from './net/leaderboard';
+import {
+  beginRun,
+  checkpoint,
+  cleanName,
+  fetchTop,
+  flushPending,
+  modeKey,
+  online,
+  rankFor,
+  submitScore,
+} from './net/leaderboard';
 import { dailyBest, liveStreak, persist, recordDaily, recordRun, save } from './save';
 import { notePos } from './scene/spirits';
 import { World, type Quality } from './scene/world';
 import { foxSvg, lifeFlower, sealSvg } from './ui/art';
 import { Brush } from './ui/brush';
 import { $, $$, L, confetti, countUp, esc, floatText, h } from './ui/dom';
-import { applyLanguage, closeModal, modalOpen, openBlades, openBoard, openHowto, openSettings } from './ui/screens';
+import {
+  applyLanguage,
+  closeModal,
+  modalOpen,
+  openBlades,
+  openBoard,
+  openHowto,
+  openSettings,
+} from './ui/screens';
 
-// ---------------------------------------------------------------- setup
+// setup
 applyLanguage(save.lang);
 sfx.soundOn = save.sound;
 sfx.musicOn = save.music;
@@ -47,6 +85,7 @@ function currentQuality(): Quality {
   if (save.quality !== 'auto') return save.quality;
   return autoQ;
 }
+
 let autoQ: Quality = isTouch ? 'medium' : 'high';
 
 function resize(): void {
@@ -57,6 +96,7 @@ function resize(): void {
   document.documentElement.classList.toggle('portrait', hh > w);
   document.documentElement.classList.toggle('short', hh < 520);
 }
+
 world.setQuality(currentQuality());
 resize();
 window.addEventListener('resize', resize);
@@ -66,9 +106,10 @@ function applyBlade(): void {
   const b = BLADES.find((x) => x.id === save.blade) ?? BLADES[0];
   brush.colors = b.colors;
 }
+
 applyBlade();
 
-// ---------------------------------------------------------------- state
+// state
 type State = 'menu' | 'intro' | 'play' | 'paused' | 'clear' | 'over';
 let state: State = 'menu';
 let run: Run | null = null;
@@ -88,7 +129,7 @@ const prevBest = { night: save.bestNight, streak: save.streak.count };
 
 const gameNow = (): number => sfx.time() - nightT0;
 
-// ---------------------------------------------------------------- HUD
+// HUD
 function hudHtml(): string {
   return `<div id="hud" class="hud">
     <div class="hud-top">
@@ -115,6 +156,7 @@ function hudHtml(): string {
 }
 
 let hud: HTMLElement | null = null;
+
 function showHud(): void {
   hud?.remove();
   hud = h(hudHtml());
@@ -180,22 +222,28 @@ function updateHud(now: number): void {
   ($('#h-mult-ring', hud) as unknown as SVGCircleElement).style.strokeDashoffset = String(106.8 * (1 - frac));
   $('#h-combo-wrap', hud).dataset.m = String(m);
   const fever = run.feverOn(now);
-  const fill = fever ? Math.max(0, (run.feverUntil - now) / (FEVER.beats * night.beat * (run.charms.has('rain') ? 2 : 1))) : run.fever / FEVER.full;
+  const fill = fever
+    ? Math.max(0, (run.feverUntil - now) / (FEVER.beats * night.beat * (run.charms.has('rain') ? 2 : 1)))
+    : run.fever / FEVER.full;
   $('#h-fever-fill', hud).style.transform = `scaleX(${Math.min(1, fill)})`;
   $('#h-fever', hud).classList.toggle('on', fever);
   $('#h-fever', hud).classList.toggle('ready', !fever && run.fever >= FEVER.full * 0.8);
   $('#h-prog', hud).style.transform = `scaleX(${Math.max(0, Math.min(1, now / night.seconds))})`;
   // record pace: ahead of the best run's score at the same point
-  const pace = run.mode === 'endless' && save.bestScore > 0 && run.nightIndex > 1 && (() => {
-    const prev = save.bestCurve[run.nightIndex - 2] ?? 0;
-    const next = save.bestCurve[run.nightIndex - 1] ?? save.bestScore;
-    const k = Math.max(0, Math.min(1, now / night.seconds));
-    return run.score > prev + (next - prev) * k;
-  })();
+  const pace =
+    run.mode === 'endless' &&
+    save.bestScore > 0 &&
+    run.nightIndex > 1 &&
+    (() => {
+      const prev = save.bestCurve[run.nightIndex - 2] ?? 0;
+      const next = save.bestCurve[run.nightIndex - 1] ?? save.bestScore;
+      const k = Math.max(0, Math.min(1, now / night.seconds));
+      return run.score > prev + (next - prev) * k;
+    })();
   $('#h-pace', hud).classList.toggle('show', Boolean(pace));
 }
 
-// ---------------------------------------------------------------- menu
+// menu
 function clearUi(): void {
   closeModal();
   $$('.screen', ui).forEach((s) => s.remove());
@@ -268,7 +316,7 @@ function onSettings(): void {
   }
 }
 
-// ---------------------------------------------------------------- run flow
+// run flow
 function startRun(mode: 'endless' | 'daily'): void {
   sfx.unlock();
   sfx.click();
@@ -322,25 +370,39 @@ function nextNight(): void {
   introUntil = 0;
   state = 'play';
   updateLife(true);
-  const title = run.mode === 'daily' ? `${L('daily_n', { n: run.day })} · ${L('night', { n: run.nightIndex })}/${DAILY_NIGHTS}` : L('night', { n: run.nightIndex });
-  $('#h-night', hud!).textContent = `${run.mode === 'daily' ? `${run.nightIndex}/${DAILY_NIGHTS}` : t('night', { n: run.nightIndex })} · ${t('bpm', { n: night.bpm })}`;
+  const title =
+    run.mode === 'daily'
+      ? `${L('daily_n', { n: run.day })} · ${L('night', { n: run.nightIndex })}/${DAILY_NIGHTS}`
+      : L('night', { n: run.nightIndex });
+  $('#h-night', hud!).textContent =
+    `${run.mode === 'daily' ? `${run.nightIndex}/${DAILY_NIGHTS}` : t('night', { n: run.nightIndex })} · ${t('bpm', { n: night.bpm })}`;
   const om = $('#h-omen', hud!);
   om.textContent = night.omen ? `${OMEN_ICON[night.omen]} ${t(OMEN_NAME[night.omen])}` : '';
   om.classList.toggle('show', Boolean(night.omen));
   const cards = newKinds
     .filter((k) => k !== 'wisp' || !save.tutorialDone)
     .slice(0, 3)
-    .map((k) => `<div class="kcard glass"><span class="ki">${KIND_ICON[k]}</span><div><small>${L('new_spirit')}</small><b>${L(KIND_NAME[k])}</b><p>${L(KIND_HINT[k])}</p></div></div>`)
+    .map(
+      (k) =>
+        `<div class="kcard glass"><span class="ki">${KIND_ICON[k]}</span><div><small>${L('new_spirit')}</small><b>${L(KIND_NAME[k])}</b><p>${L(KIND_HINT[k])}</p></div></div>`,
+    )
     .join('');
-  const omen = night.omen ? `<div class="kcard glass omen"><span class="ki">${OMEN_ICON[night.omen]}</span><div><small>${L('omen')}</small><b>${L(OMEN_NAME[night.omen])}</b><p>${L(OMEN_HINT[night.omen])}</p></div></div>` : '';
-  center(`<div class="intro"><div class="intro-night">${title}</div><div class="intro-bpm">${L('bpm', { n: night.bpm })}</div>${cards}${omen}</div>`, 'show');
+  const omen = night.omen
+    ? `<div class="kcard glass omen"><span class="ki">${OMEN_ICON[night.omen]}</span><div><small>${L('omen')}</small><b>${L(OMEN_NAME[night.omen])}</b><p>${L(OMEN_HINT[night.omen])}</p></div></div>`
+    : '';
+  center(
+    `<div class="intro"><div class="intro-night">${title}</div><div class="intro-bpm">${L('bpm', { n: night.bpm })}</div>${cards}${omen}</div>`,
+    'show',
+  );
   introUntil = lead + night.beat * 2;
   if (!save.tutorialDone && run.nightIndex === 1) setTimeout(() => coach(), (lead + night.beat * 3) * 1000);
 }
 
 function coach(): void {
   if (!hud || state !== 'play') return;
-  const c = h(`<div class="coach glass"><div class="coach-hand">👆</div><p>${L('coach_cut')}</p><small>${L(isTouch ? 'coach_tap' : 'coach_keys')}</small></div>`);
+  const c = h(
+    `<div class="coach glass"><div class="coach-hand">👆</div><p>${L('coach_cut')}</p><small>${L(isTouch ? 'coach_tap' : 'coach_keys')}</small></div>`,
+  );
   hud.appendChild(c);
   setTimeout(() => c.classList.add('out'), 5200);
   setTimeout(() => c.remove(), 6000);
@@ -354,7 +416,8 @@ function nightCleared(): void {
   if (hud) $('#h-score', hud).textContent = fmtNum(run.score);
   checkpoint(run.nightIndex, run.score);
   for (const k of newKinds) if (!save.seen.includes(k)) save.seen.push(k);
-  if (run.nightIndex >= 1 && !save.tutorialDone && run.cur.perfect + run.cur.great + run.cur.good > 4) save.tutorialDone = true;
+  if (run.nightIndex >= 1 && !save.tutorialDone && run.cur.perfect + run.cur.great + run.cur.good > 4)
+    save.tutorialDone = true;
   persist();
   clearTags();
   world.setStorm(false);
@@ -418,10 +481,14 @@ function pickCharm(id: CharmId): void {
 }
 
 function showClearBanner(acc: number): void {
-  banner(`<b>${L('night_clear', { n: run!.nightIndex })}</b> <span>${rating(acc, false)} ${Math.round(acc * 100)}%</span>`, 'big', 1400);
+  banner(
+    `<b>${L('night_clear', { n: run!.nightIndex })}</b> <span>${rating(acc, false)} ${Math.round(acc * 100)}%</span>`,
+    'big',
+    1400,
+  );
 }
 
-// ---------------------------------------------------------------- game over
+// game over
 async function finishRun(): Promise<void> {
   if (!run) return;
   const r = run;
@@ -447,19 +514,37 @@ async function finishRun(): Promise<void> {
   if (daily) dailyBetter = recordDaily(r.day, r.score, row);
   else isBest = recordRun(r.score, nightReached, r.curve);
   // unlocks earned by this run
-  const newCharms = daily ? [] : CHARMS.filter((c) => c.unlock > prevBest.night && c.unlock <= save.bestNight);
-  const newBlades = BLADES.filter((b) => !bladeUnlocked(b.id, prevBest.night, prevBest.streak) && bladeUnlocked(b.id, save.bestNight, save.streak.count));
-  const stats = { decisions: r.decisions, rt: r.offsets.slice(-400), untrusted, webdriver: Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver) };
+  const newCharms = daily
+    ? []
+    : CHARMS.filter((c) => c.unlock > prevBest.night && c.unlock <= save.bestNight);
+  const newBlades = BLADES.filter(
+    (b) =>
+      !bladeUnlocked(b.id, prevBest.night, prevBest.streak) &&
+      bladeUnlocked(b.id, save.bestNight, save.streak.count),
+  );
+
+  const stats = {
+    decisions: r.decisions,
+    rt: r.offsets.slice(-400),
+    untrusted,
+    webdriver: Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver),
+  };
+
   if (!AUTO) void submitScore(r.score, nightReached, stats);
 
   // near-miss line
   let near = '';
-  if (!daily && !isBest && prevScore > 0 && prevScore - r.score <= prevScore * 0.2) near = L('near_record', { n: fmtNum(prevScore - r.score) });
+  if (!daily && !isBest && prevScore > 0 && prevScore - r.score <= prevScore * 0.2)
+    near = L('near_record', { n: fmtNum(prevScore - r.score) });
   else if (r.over) {
     const pct = Math.round(Math.min(1, Math.max(0, gameNow() / r.night.seconds)) * 100);
     near = L('near_progress', { pct, n: nightReached });
   }
-  const title = daily ? L('daily_over', { n: r.day }) : r.over ? L('over_title') : L('night_clear', { n: nightReached });
+  const title = daily
+    ? L('daily_over', { n: r.day })
+    : r.over
+      ? L('over_title')
+      : L('night_clear', { n: nightReached });
   const judged = tot.perfect + tot.great + tot.good + tot.miss + tot.wrong;
   const perfPct = judged ? Math.round((tot.perfect / judged) * 100) : 0;
   const el = h(`<div class="screen over">
@@ -499,18 +584,25 @@ async function finishRun(): Promise<void> {
       world.flash(0.5);
     }, 700);
   }
+
   // unlock reveals, one after another
   const reveals = [
     ...newCharms.map((c) => ({ icon: c.icon, label: t('unlock_charm'), name: t(CHARM_NAME(c.id)) })),
     ...newBlades.map((b) => ({ icon: '🗡️', label: t('unlock_blade'), name: t(`b_${b.id}` as never) })),
   ];
+
   reveals.forEach((u, i) => {
-    setTimeout(() => {
-      if (!el.isConnected) return;
-      const c = h(`<div class="unlock glass"><span class="ui-ic">${esc(u.icon)}</span><div><small>${esc(u.label)}</small><b>${esc(u.name)}</b></div></div>`);
-      $('#o-unlocks', el).appendChild(c);
-      sfx.reveal();
-    }, 1500 + i * 700);
+    setTimeout(
+      () => {
+        if (!el.isConnected) return;
+        const c = h(
+          `<div class="unlock glass"><span class="ui-ic">${esc(u.icon)}</span><div><small>${esc(u.label)}</small><b>${esc(u.name)}</b></div></div>`,
+        );
+        $('#o-unlocks', el).appendChild(c);
+        sfx.reveal();
+      },
+      1500 + i * 700,
+    );
   });
   $('#o-again', el).onclick = () => startRun(r.mode);
   $('#o-menu', el).onclick = () => (sfx.click(), menu());
@@ -537,7 +629,8 @@ async function finishRun(): Promise<void> {
       let line = L('rank', { r: rank });
       const top = await fetchTop(daily ? 'all' : 'week', null, mode, Math.min(50, rank));
       const above = top?.filter((x) => x.score > r.score && !x.mine).pop();
-      if (above && rank > 1) line += ` · ${L('near_rank', { n: fmtNum(above.score - r.score + 1), r: rank - 1 })}`;
+      if (above && rank > 1)
+        line += ` · ${L('near_rank', { n: fmtNum(above.score - r.score + 1), r: rank - 1 })}`;
       $('#o-rank', el).innerHTML = line;
     }
   }
@@ -563,7 +656,7 @@ async function share(r: Run): Promise<void> {
   }
 }
 
-// ---------------------------------------------------------------- pause
+// pause
 function pause(): void {
   if (state !== 'play') return;
   state = 'paused';
@@ -598,6 +691,7 @@ function resume(): void {
   clearUi();
   // short countdown so the player can find the rhythm again
   let n = 3;
+
   const step = (): void => {
     if (state !== 'paused') return;
     if (n === 0) {
@@ -610,6 +704,7 @@ function resume(): void {
     n--;
     setTimeout(step, 420);
   };
+
   step();
 }
 
@@ -617,8 +712,16 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && state === 'play') pause();
 });
 
-// ---------------------------------------------------------------- tags (first-time labels next to new spirits)
-const TAG_TEXT: Partial<Record<Kind, string>> = { lantern: 'tag_lantern', arrow: 'tag_arrow', twin: 'tag_twin', oni: 'tag_oni', ghost: 'tag_ghost', koi: 'tag_koi' };
+// tags (first-time labels next to new spirits)
+const TAG_TEXT: Partial<Record<Kind, string>> = {
+  lantern: 'tag_lantern',
+  arrow: 'tag_arrow',
+  twin: 'tag_twin',
+  oni: 'tag_oni',
+  ghost: 'tag_ghost',
+  koi: 'tag_koi',
+};
+
 function clearTags(): void {
   tags.forEach((el) => el.remove());
   tags.clear();
@@ -631,7 +734,10 @@ function updateTags(now: number, night: Night): void {
     if (!key) continue;
     const first = run.notes.find((n) => n.kind === k);
     if (!first) continue;
-    const visible = now > first.t - night.approach * 0.85 && now < (first.t2 ?? first.t) + 0.2 && (first.state === 'pending' || first.state === 'cracked');
+    const visible =
+      now > first.t - night.approach * 0.85 &&
+      now < (first.t2 ?? first.t) + 0.2 &&
+      (first.state === 'pending' || first.state === 'cracked');
     let el = tags.get(first.id);
     if (!visible) {
       if (el) el.classList.remove('show');
@@ -648,9 +754,16 @@ function updateTags(now: number, night: Night): void {
   }
 }
 
-// ---------------------------------------------------------------- cutting
+// cutting
 const tmpV = new THREE.Vector3();
-const JUDGE_KANJI: Record<string, string> = { perfect: '極', great: '良', good: '可', wrong: '逆', golden: '金' };
+
+const JUDGE_KANJI: Record<string, string> = {
+  perfect: '極',
+  great: '良',
+  good: '可',
+  wrong: '逆',
+  golden: '金',
+};
 
 function isDue(n: LiveNote, now: number): boolean {
   if (n.state !== 'pending' && n.state !== 'cracked') return false;
@@ -666,7 +779,15 @@ function angleDiff(a: number, b: number): number {
   return d;
 }
 
-function segHitsCircle(x0: number, y0: number, x1: number, y1: number, cx: number, cy: number, r: number): boolean {
+function segHitsCircle(
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  cx: number,
+  cy: number,
+  r: number,
+): boolean {
   const dx = x1 - x0;
   const dy = y1 - y0;
   const l2 = dx * dx + dy * dy;
@@ -692,7 +813,8 @@ function doCut(n: LiveNote, now: number, angle: number | null, stroke: number): 
     return;
   }
   const tol = night.level >= 8 ? Math.PI / 6 + 0.05 : Math.PI / 4 + 0.08;
-  const dirOk = n.kind !== 'arrow' || (angle !== null && n.dir !== undefined && angleDiff(angle, n.dir) <= tol);
+  const dirOk =
+    n.kind !== 'arrow' || (angle !== null && n.dir !== undefined && angleDiff(angle, n.dir) <= tol);
   let twinBoth = false;
   if (n.kind === 'twin' && n.pair !== undefined) {
     const partner = run.notes.find((x) => x.id === n.pair);
@@ -701,7 +823,11 @@ function doCut(n: LiveNote, now: number, angle: number | null, stroke: number): 
   }
   const res: HitResult = run.hit(n, now, dirOk, twinBoth);
   if (twinBoth) run.twinBonus(now);
-  const a = angle ?? (n.kind === 'arrow' && n.dir !== undefined ? n.dir : Math.PI / 4 + (Math.random() < 0.5 ? 0 : Math.PI / 2));
+  const a =
+    angle ??
+    (n.kind === 'arrow' && n.dir !== undefined
+      ? n.dir
+      : Math.PI / 4 + (Math.random() < 0.5 ? 0 : Math.PI / 2));
   n.cutAngle = a;
   n.cutAt = now;
   world.cutFx(n, a, now, res.judge);
@@ -712,7 +838,13 @@ function doCut(n: LiveNote, now: number, angle: number | null, stroke: number): 
     return;
   }
   sfx.cut(n.pitch, res.judge);
-  brush.splat(p.x, p.y, res.judge === 'perfect' ? 46 : 34, res.judge === 'golden' ? '#ffcf5a' : '#2a0f2e', pnow);
+  brush.splat(
+    p.x,
+    p.y,
+    res.judge === 'perfect' ? 46 : 34,
+    res.judge === 'golden' ? '#ffcf5a' : '#2a0f2e',
+    pnow,
+  );
   brush.spark(p.x, p.y, res.judge === 'perfect' || res.judge === 'golden' ? 16 : 8, 1.2);
   if (angle === null) brush.slash(p.x, p.y, a, world.pxRadius() * 1.6, pnow);
   const label = res.judge === 'golden' ? t('j_golden') : t(`j_${res.judge}` as never);
@@ -772,7 +904,15 @@ function afterMistake(lost: boolean): void {
 /** Test one stroke segment (CSS px) against everything due. */
 /** `hover`: a mouse stroke, pressed or not. A mouse slices spirits just by moving, so it never breaks
  *  sacred lanterns: moving it around, with or without a button held, is never punished. */
-function slashSegment(x0: number, y0: number, x1: number, y1: number, now: number, tap: boolean, hover = false): void {
+function slashSegment(
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  now: number,
+  tap: boolean,
+  hover = false,
+): void {
   if (!run || state !== 'play') return;
   const night = run.night;
   const R = world.pxRadius() * 1.25 * (run.charms.has('blade') ? 1 + CHARM_VALUES.blade / 100 : 1);
@@ -788,7 +928,7 @@ function slashSegment(x0: number, y0: number, x1: number, y1: number, now: numbe
   }
 }
 
-// ---------------------------------------------------------------- input
+// input
 let down = false;
 let lastX = 0;
 let lastY = 0;
@@ -877,12 +1017,21 @@ const endStroke = (): void => {
   down = false;
   brush.lift();
 };
+
 brushCanvas.addEventListener('pointerup', endStroke);
 brushCanvas.addEventListener('pointercancel', endStroke);
 
 const KEY_DIR: Record<string, number> = {
-  ArrowRight: 0, KeyD: 0, ArrowUp: Math.PI / 2, KeyW: Math.PI / 2, ArrowLeft: Math.PI, KeyA: Math.PI, ArrowDown: -Math.PI / 2, KeyS: -Math.PI / 2,
+  ArrowRight: 0,
+  KeyD: 0,
+  ArrowUp: Math.PI / 2,
+  KeyW: Math.PI / 2,
+  ArrowLeft: Math.PI,
+  KeyA: Math.PI,
+  ArrowDown: -Math.PI / 2,
+  KeyS: -Math.PI / 2,
 };
+
 const KEY_CUT = new Set(['Space', 'KeyJ', 'KeyF', 'KeyK', 'KeyX', 'KeyZ']);
 
 /** Keyboard cut: takes the nearest due thing (twins fall together). */
@@ -891,7 +1040,8 @@ function keyCut(dir: number | null): void {
   const now = gameNow();
   const due = run.notes.filter((n) => isDue(n, now));
   if (!due.length) return;
-  const tgt = (n: LiveNote): number => (n.kind === 'koi' ? now : n.state === 'cracked' && n.t2 !== undefined ? n.t2 : n.t);
+  const tgt = (n: LiveNote): number =>
+    n.kind === 'koi' ? now : n.state === 'cracked' && n.t2 !== undefined ? n.t2 : n.t;
   due.sort((a, b) => Math.abs(now - tgt(a)) - Math.abs(now - tgt(b)));
   const first = due[0];
   strokeId++;
@@ -899,7 +1049,13 @@ function keyCut(dir: number | null): void {
   for (const n of group) {
     let a = dir;
     // A diagonal arrow accepts either of its two keys.
-    if (dir !== null && n.kind === 'arrow' && n.dir !== undefined && angleDiff(dir, n.dir) <= Math.PI / 4 + 0.05) a = n.dir;
+    if (
+      dir !== null &&
+      n.kind === 'arrow' &&
+      n.dir !== undefined &&
+      angleDiff(dir, n.dir) <= Math.PI / 4 + 0.05
+    )
+      a = n.dir;
     doCut(n, now, a, strokeId);
     const p = world.project(notePos(n, now, run.night, world.layout, tmpV));
     brush.slash(p.x, p.y, a ?? Math.PI / 4, world.pxRadius() * 1.8, performance.now() / 1000);
@@ -942,7 +1098,7 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('pointerdown', () => sfx.unlock(), { once: true, capture: true });
 window.addEventListener('keydown', () => sfx.unlock(), { once: true, capture: true });
 
-// ---------------------------------------------------------------- game tick
+// game tick
 function tickGame(now: number): void {
   if (!run) return;
   const night = run.night;
@@ -1003,10 +1159,17 @@ function tickGame(now: number): void {
     }
   }
   // koi sparkle cue
-  for (const n of run.notes) if (n.kind === 'koi' && n.state === 'pending' && !n.cutAt && now > n.t - (n.dur ?? 1) / 2 && now < n.t - (n.dur ?? 1) / 2 + 0.05) {
-    sfx.koiAppear();
-    n.cutAt = -1;
-  }
+  for (const n of run.notes)
+    if (
+      n.kind === 'koi' &&
+      n.state === 'pending' &&
+      !n.cutAt &&
+      now > n.t - (n.dur ?? 1) / 2 &&
+      now < n.t - (n.dur ?? 1) / 2 + 0.05
+    ) {
+      sfx.koiAppear();
+      n.cutAt = -1;
+    }
   // fever end
   if (feverShown && !run.feverOn(now)) {
     feverShown = false;
@@ -1025,9 +1188,10 @@ function tickGame(now: number): void {
   if (now > night.seconds + 0.5) nightCleared();
 }
 
-// ---------------------------------------------------------------- quality monitor
+// quality monitor
 const frameTimes: number[] = [];
 let qCooldown = 0;
+
 function monitor(dt: number): void {
   if (save.quality !== 'auto' || document.hidden) return;
   frameTimes.push(dt);
@@ -1043,13 +1207,17 @@ function monitor(dt: number): void {
   }
 }
 
-// ---------------------------------------------------------------- main loop
+// main loop
 let last = performance.now();
+
 function frame(ts: number): void {
   const dt = Math.min(0.05, Math.max(0, (ts - last) / 1000));
   last = ts;
   let game: { now: number; notes: LiveNote[]; night: Night } | null = null;
-  if (run && (state === 'play' || state === 'paused' || state === 'clear' || state === 'intro' || state === 'over')) {
+  if (
+    run &&
+    (state === 'play' || state === 'paused' || state === 'clear' || state === 'intro' || state === 'over')
+  ) {
     const now = state === 'play' ? gameNow() : state === 'paused' ? gameNow() : gameNow();
     if (state === 'play') tickGame(now);
     if (state !== 'over') game = { now, notes: run.notes, night: run.night };
@@ -1060,7 +1228,7 @@ function frame(ts: number): void {
   requestAnimationFrame(frame);
 }
 
-// ---------------------------------------------------------------- boot
+// boot
 void flushPending();
 requestAnimationFrame((t0) => {
   last = t0;
@@ -1072,4 +1240,23 @@ requestAnimationFrame((t0) => {
 });
 menu();
 
-if (DEV) (window as unknown as Record<string, unknown>).__hk = { get run() { return run; }, world, sfx, save, startRun, menu, get state() { return state; }, fail() { if (!run) return; run.petals = 1; (run as unknown as { losePetal(): boolean }).losePetal(); afterMistake(true); } };
+if (DEV)
+  (window as unknown as Record<string, unknown>).__hk = {
+    get run() {
+      return run;
+    },
+    world,
+    sfx,
+    save,
+    startRun,
+    menu,
+    get state() {
+      return state;
+    },
+    fail() {
+      if (!run) return;
+      run.petals = 1;
+      (run as unknown as { losePetal(): boolean }).losePetal();
+      afterMistake(true);
+    },
+  };

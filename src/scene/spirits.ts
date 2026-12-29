@@ -8,7 +8,7 @@ import type { Night } from '../game/chart';
 import type { LiveNote } from '../game/session';
 import { NOISE, common } from './shaders';
 
-// ---------------------------------------------------------------- layout & motion (shared with hit testing)
+// layout & motion (shared with hit testing)
 export interface Layout {
   /** Half extents of the area spirits cross, in world units on the cutting plane. */
   rangeX: number;
@@ -39,14 +39,24 @@ export function planePoint(n: LiveNote, L: Layout, out = new THREE.Vector3()): T
  * World position of a note at time `now`. Before its beat it flies from the great tree to its spot
  * on the plane; afterwards it keeps drifting forward.
  */
-export function notePos(n: LiveNote, now: number, night: Night, L: Layout, out = new THREE.Vector3()): THREE.Vector3 {
+export function notePos(
+  n: LiveNote,
+  now: number,
+  night: Night,
+  L: Layout,
+  out = new THREE.Vector3(),
+): THREE.Vector3 {
   const end = planePoint(n, L, tmpB);
   if (n.kind === 'koi') {
     const dur = n.dur ?? 1;
     const k = (now - (n.t - dur / 2)) / dur; // 0..1 across the screen
     const dir = n.dir ?? 1;
     const span = L.rangeX * 1.6 + 1.2;
-    out.set(L.center.x + dir * (k * 2 - 1) * span, end.y + Math.sin(k * Math.PI * 2) * L.rangeY * 0.25, L.planeZ - 0.4);
+    out.set(
+      L.center.x + dir * (k * 2 - 1) * span,
+      end.y + Math.sin(k * Math.PI * 2) * L.rangeY * 0.25,
+      L.planeZ - 0.4,
+    );
     return out;
   }
   if (n.state === 'cracked' && n.t2 !== undefined) {
@@ -83,7 +93,7 @@ export function notePos(n: LiveNote, now: number, night: Night, L: Layout, out =
   return out.set(end.x + tx * k * 0.15, end.y + ty * k * 0.15, end.z + tz * k * 0.35);
 }
 
-// ---------------------------------------------------------------- textures
+// textures
 function canvas(size = 256): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas');
   c.width = c.height = size;
@@ -121,6 +131,7 @@ function maskTexture(face: Face): THREE.CanvasTexture {
   const red = '#e0283e';
   g.lineCap = 'round';
   g.lineJoin = 'round';
+
   const brush = (w: number, col: string, f: () => void): void => {
     g.strokeStyle = col;
     g.lineWidth = w;
@@ -128,6 +139,7 @@ function maskTexture(face: Face): THREE.CanvasTexture {
     f();
     g.stroke();
   };
+
   const blush = (): void => {
     g.fillStyle = 'rgba(255,110,150,0.35)';
     for (const x of [72, 184]) {
@@ -136,67 +148,164 @@ function maskTexture(face: Face): THREE.CanvasTexture {
       g.fill();
     }
   };
+
   switch (face) {
     case 'calm':
       blush();
-      brush(9, ink, () => { g.moveTo(66, 118); g.quadraticCurveTo(88, 136, 110, 118); g.moveTo(146, 118); g.quadraticCurveTo(168, 136, 190, 118); });
-      brush(6, red, () => { g.moveTo(112, 182); g.quadraticCurveTo(128, 194, 144, 182); });
+      brush(9, ink, () => {
+        g.moveTo(66, 118);
+        g.quadraticCurveTo(88, 136, 110, 118);
+        g.moveTo(146, 118);
+        g.quadraticCurveTo(168, 136, 190, 118);
+      });
+      brush(6, red, () => {
+        g.moveTo(112, 182);
+        g.quadraticCurveTo(128, 194, 144, 182);
+      });
       g.fillStyle = red;
-      g.beginPath(); g.arc(128, 62, 9, 0, Math.PI * 2); g.fill();
+      g.beginPath();
+      g.arc(128, 62, 9, 0, Math.PI * 2);
+      g.fill();
       break;
     case 'sly':
-      brush(8, ink, () => { g.moveTo(62, 112); g.quadraticCurveTo(88, 100, 114, 120); g.moveTo(142, 120); g.quadraticCurveTo(168, 100, 194, 112); });
-      brush(5, red, () => { g.moveTo(58, 108); g.lineTo(40, 96); g.moveTo(198, 108); g.lineTo(216, 96); });
-      brush(5, red, () => { g.moveTo(60, 150); g.lineTo(92, 160); g.moveTo(60, 166); g.lineTo(90, 172); g.moveTo(196, 150); g.lineTo(164, 160); g.moveTo(196, 166); g.lineTo(166, 172); });
-      brush(5, ink, () => { g.moveTo(108, 186); g.quadraticCurveTo(128, 200, 148, 186); });
+      brush(8, ink, () => {
+        g.moveTo(62, 112);
+        g.quadraticCurveTo(88, 100, 114, 120);
+        g.moveTo(142, 120);
+        g.quadraticCurveTo(168, 100, 194, 112);
+      });
+      brush(5, red, () => {
+        g.moveTo(58, 108);
+        g.lineTo(40, 96);
+        g.moveTo(198, 108);
+        g.lineTo(216, 96);
+      });
+      brush(5, red, () => {
+        g.moveTo(60, 150);
+        g.lineTo(92, 160);
+        g.moveTo(60, 166);
+        g.lineTo(90, 172);
+        g.moveTo(196, 150);
+        g.lineTo(164, 160);
+        g.moveTo(196, 166);
+        g.lineTo(166, 172);
+      });
+      brush(5, ink, () => {
+        g.moveTo(108, 186);
+        g.quadraticCurveTo(128, 200, 148, 186);
+      });
       break;
     case 'sleepy':
       blush();
-      brush(8, ink, () => { g.moveTo(64, 124); g.lineTo(108, 124); g.moveTo(148, 124); g.lineTo(192, 124); });
+      brush(8, ink, () => {
+        g.moveTo(64, 124);
+        g.lineTo(108, 124);
+        g.moveTo(148, 124);
+        g.lineTo(192, 124);
+      });
       g.fillStyle = ink;
-      g.beginPath(); g.ellipse(128, 184, 9, 11, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath();
+      g.ellipse(128, 184, 9, 11, 0, 0, Math.PI * 2);
+      g.fill();
       break;
     case 'gasp':
       blush();
       g.fillStyle = ink;
-      for (const x of [88, 168]) { g.beginPath(); g.ellipse(x, 120, 13, 17, 0, 0, Math.PI * 2); g.fill(); }
+      for (const x of [88, 168]) {
+        g.beginPath();
+        g.ellipse(x, 120, 13, 17, 0, 0, Math.PI * 2);
+        g.fill();
+      }
       g.fillStyle = '#fff';
-      for (const x of [92, 172]) { g.beginPath(); g.arc(x, 113, 5, 0, Math.PI * 2); g.fill(); }
+      for (const x of [92, 172]) {
+        g.beginPath();
+        g.arc(x, 113, 5, 0, Math.PI * 2);
+        g.fill();
+      }
       g.fillStyle = red;
-      g.beginPath(); g.ellipse(128, 182, 12, 9, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath();
+      g.ellipse(128, 182, 12, 9, 0, 0, Math.PI * 2);
+      g.fill();
       break;
     case 'oni':
-      brush(12, ink, () => { g.moveTo(56, 92); g.lineTo(110, 112); g.moveTo(200, 92); g.lineTo(146, 112); });
+      brush(12, ink, () => {
+        g.moveTo(56, 92);
+        g.lineTo(110, 112);
+        g.moveTo(200, 92);
+        g.lineTo(146, 112);
+      });
       g.fillStyle = '#ffd84a';
-      for (const x of [86, 170]) { g.beginPath(); g.ellipse(x, 130, 16, 11, 0, 0, Math.PI * 2); g.fill(); }
+      for (const x of [86, 170]) {
+        g.beginPath();
+        g.ellipse(x, 130, 16, 11, 0, 0, Math.PI * 2);
+        g.fill();
+      }
       g.fillStyle = ink;
-      for (const x of [86, 170]) { g.beginPath(); g.arc(x, 130, 6, 0, Math.PI * 2); g.fill(); }
+      for (const x of [86, 170]) {
+        g.beginPath();
+        g.arc(x, 130, 6, 0, Math.PI * 2);
+        g.fill();
+      }
       g.fillStyle = ink;
-      g.beginPath(); g.moveTo(80, 176); g.quadraticCurveTo(128, 214, 176, 176); g.quadraticCurveTo(128, 196, 80, 176); g.fill();
+      g.beginPath();
+      g.moveTo(80, 176);
+      g.quadraticCurveTo(128, 214, 176, 176);
+      g.quadraticCurveTo(128, 196, 80, 176);
+      g.fill();
       g.fillStyle = '#fff';
-      g.beginPath(); g.moveTo(96, 182); g.lineTo(104, 200); g.lineTo(110, 186); g.fill();
-      g.beginPath(); g.moveTo(160, 182); g.lineTo(152, 200); g.lineTo(146, 186); g.fill();
+      g.beginPath();
+      g.moveTo(96, 182);
+      g.lineTo(104, 200);
+      g.lineTo(110, 186);
+      g.fill();
+      g.beginPath();
+      g.moveTo(160, 182);
+      g.lineTo(152, 200);
+      g.lineTo(146, 186);
+      g.fill();
       break;
     case 'sun':
     case 'moon':
       blush();
-      brush(8, ink, () => { g.moveTo(68, 122); g.quadraticCurveTo(88, 136, 108, 122); g.moveTo(148, 122); g.quadraticCurveTo(168, 136, 188, 122); });
+      brush(8, ink, () => {
+        g.moveTo(68, 122);
+        g.quadraticCurveTo(88, 136, 108, 122);
+        g.moveTo(148, 122);
+        g.quadraticCurveTo(168, 136, 188, 122);
+      });
       g.fillStyle = face === 'sun' ? '#ff9a2a' : '#5a8cff';
       g.beginPath();
       if (face === 'sun') g.arc(128, 64, 16, 0, Math.PI * 2);
-      else { g.arc(128, 64, 17, 0, Math.PI * 2); g.fill(); g.fillStyle = '#f7eef2'; g.beginPath(); g.arc(136, 58, 15, 0, Math.PI * 2); }
+      else {
+        g.arc(128, 64, 17, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#f7eef2';
+        g.beginPath();
+        g.arc(136, 58, 15, 0, Math.PI * 2);
+      }
       g.fill();
-      brush(5, red, () => { g.moveTo(114, 182); g.quadraticCurveTo(128, 192, 142, 182); });
+      brush(5, red, () => {
+        g.moveTo(114, 182);
+        g.quadraticCurveTo(128, 192, 142, 182);
+      });
       break;
     case 'ghost':
       g.fillStyle = 'rgba(40,20,70,0.85)';
-      for (const x of [88, 168]) { g.beginPath(); g.ellipse(x, 122, 16, 20, 0, 0, Math.PI * 2); g.fill(); }
-      g.beginPath(); g.ellipse(128, 186, 10, 14, 0, 0, Math.PI * 2); g.fill();
+      for (const x of [88, 168]) {
+        g.beginPath();
+        g.ellipse(x, 122, 16, 20, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.beginPath();
+      g.ellipse(128, 186, 10, 14, 0, 0, Math.PI * 2);
+      g.fill();
       break;
     case 'blank':
       g.strokeStyle = 'rgba(224,40,62,0.5)';
       g.lineWidth = 6;
-      g.beginPath(); g.arc(128, 128, 112, 0, Math.PI * 2); g.stroke();
+      g.beginPath();
+      g.arc(128, 128, 112, 0, Math.PI * 2);
+      g.stroke();
       break;
   }
   return tex(c);
@@ -208,6 +317,7 @@ function arrowTexture(): THREE.CanvasTexture {
   g.translate(128, 128);
   g.lineCap = 'round';
   g.lineJoin = 'round';
+
   const stroke = (col: string, w: number): void => {
     g.strokeStyle = col;
     g.fillStyle = col;
@@ -223,6 +333,7 @@ function arrowTexture(): THREE.CanvasTexture {
     g.closePath();
     g.fill();
   };
+
   stroke('rgba(255,255,255,0.95)', 46);
   stroke('#c8102e', 30);
   g.strokeStyle = '#2a0610';
@@ -242,11 +353,18 @@ function crestTexture(): THREE.CanvasTexture {
   // paper ribs
   g.strokeStyle = 'rgba(150,90,40,0.25)';
   g.lineWidth = 3;
-  for (let y = 8; y < 256; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); }
+  for (let y = 8; y < 256; y += 16) {
+    g.beginPath();
+    g.moveTo(0, y);
+    g.lineTo(256, y);
+    g.stroke();
+  }
   g.translate(128, 128);
   g.strokeStyle = '#c8102e';
   g.lineWidth = 9;
-  g.beginPath(); g.arc(0, 0, 70, 0, Math.PI * 2); g.stroke();
+  g.beginPath();
+  g.arc(0, 0, 70, 0, Math.PI * 2);
+  g.stroke();
   g.fillStyle = '#c8102e';
   for (let i = 0; i < 5; i++) {
     g.save();
@@ -257,11 +375,13 @@ function crestTexture(): THREE.CanvasTexture {
     g.restore();
   }
   g.fillStyle = '#fff3dc';
-  g.beginPath(); g.arc(0, 0, 9, 0, Math.PI * 2); g.fill();
+  g.beginPath();
+  g.arc(0, 0, 9, 0, Math.PI * 2);
+  g.fill();
   return tex(c);
 }
 
-// ---------------------------------------------------------------- materials
+// materials
 const CLIP = /* glsl */ `
 uniform vec4 uClip;
 uniform float uDissolve;
@@ -398,7 +518,12 @@ function tailMat(col: string): THREE.ShaderMaterial {
     transparent: true,
     depthWrite: false,
     side: THREE.DoubleSide,
-    uniforms: { uTime: common.uTime, uCol: { value: new THREE.Color(col) }, uOpacity: { value: 1 }, uSeed: { value: Math.random() * 10 } },
+    uniforms: {
+      uTime: common.uTime,
+      uCol: { value: new THREE.Color(col) },
+      uOpacity: { value: 1 },
+      uSeed: { value: Math.random() * 10 },
+    },
     vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: /* glsl */ `
       uniform float uTime; uniform vec3 uCol; uniform float uOpacity; uniform float uSeed;
@@ -413,7 +538,7 @@ function tailMat(col: string): THREE.ShaderMaterial {
   });
 }
 
-// ---------------------------------------------------------------- geometries (shared)
+// geometries (shared)
 const GEO = {
   body: new THREE.IcosahedronGeometry(1, 3),
   mask: ((): THREE.BufferGeometry => {
@@ -450,16 +575,19 @@ const KIND_STYLE: Record<string, { core: string; rim: string; ring: string; face
 };
 
 let TEX: { faces: Record<Face, THREE.Texture>; arrow: THREE.Texture; crest: THREE.Texture } | null = null;
+
 function textures(): NonNullable<typeof TEX> {
   if (!TEX) {
     const faces = {} as Record<Face, THREE.Texture>;
-    (['calm', 'sly', 'sleepy', 'gasp', 'oni', 'blank', 'sun', 'moon', 'ghost'] as Face[]).forEach((f) => (faces[f] = maskTexture(f)));
+    (['calm', 'sly', 'sleepy', 'gasp', 'oni', 'blank', 'sun', 'moon', 'ghost'] as Face[]).forEach(
+      (f) => (faces[f] = maskTexture(f)),
+    );
     TEX = { faces, arrow: arrowTexture(), crest: crestTexture() };
   }
   return TEX;
 }
 
-// ---------------------------------------------------------------- one spirit (pooled)
+// one spirit (pooled)
 class Half {
   group = new THREE.Group();
   body: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
@@ -468,11 +596,15 @@ class Half {
   horns: THREE.Group;
   vel = new THREE.Vector3();
   spin = 0;
+
   constructor() {
     const t = textures();
     this.body = new THREE.Mesh(GEO.body, bodyMat('#3a1240', '#ff5fa8'));
     this.mask = new THREE.Mesh(GEO.mask, maskMat(t.faces.calm));
-    this.arrow = new THREE.Mesh(GEO.arrow, new THREE.MeshBasicMaterial({ map: t.arrow, transparent: true, depthWrite: false }));
+    this.arrow = new THREE.Mesh(
+      GEO.arrow,
+      new THREE.MeshBasicMaterial({ map: t.arrow, transparent: true, depthWrite: false }),
+    );
     this.arrow.position.z = 1.12;
     this.horns = new THREE.Group();
     const hm = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb070').multiplyScalar(1.8) });
@@ -484,12 +616,14 @@ class Half {
     }
     this.group.add(this.body, this.mask, this.arrow, this.horns);
   }
+
   setClip(n: THREE.Vector3 | null, side: number): void {
     for (const m of [this.body.material, this.mask.material]) {
       if (n) m.uniforms.uClip.value.set(n.x * side, n.y * side, n.z * side, 1);
       else m.uniforms.uClip.value.w = 0;
     }
   }
+
   set(op: number, dissolve: number, flash: number): void {
     for (const m of [this.body.material, this.mask.material]) {
       m.uniforms.uOpacity.value = op;
@@ -510,6 +644,7 @@ export class SpiritView {
   kind = '';
   cutT = -1;
   missT = -1;
+
   constructor() {
     this.tail = new THREE.Mesh(GEO.tail, tailMat('#ff5fa8'));
     this.ring = new THREE.Mesh(GEO.ring, ringMat());
@@ -517,6 +652,7 @@ export class SpiritView {
     this.root.visible = false;
     this.ring.visible = false;
   }
+
   assign(n: LiveNote, r: number): void {
     const st = KIND_STYLE[n.kind] ?? KIND_STYLE.wisp;
     const t = textures();
@@ -524,7 +660,12 @@ export class SpiritView {
     this.kind = n.kind;
     this.cutT = -1;
     this.missT = -1;
-    const face = n.kind === 'twin' ? (n.pair !== undefined && n.pair > n.id ? 'sun' : 'moon') : st.faces[n.id % st.faces.length];
+    const face =
+      n.kind === 'twin'
+        ? n.pair !== undefined && n.pair > n.id
+          ? 'sun'
+          : 'moon'
+        : st.faces[n.id % st.faces.length];
     for (const h of [this.a, this.b]) {
       h.body.material.uniforms.uCore.value.set(st.core);
       h.body.material.uniforms.uRim.value.set(st.rim);
@@ -545,11 +686,13 @@ export class SpiritView {
     this.root.scale.setScalar(r * (n.kind === 'oni' ? 1.18 : 1));
     this.root.visible = true;
   }
+
   release(): void {
     this.noteId = -1;
     this.root.visible = false;
     this.ring.visible = false;
   }
+
   /** Start the split along a stroke (angle in radians, y up). */
   split(angle: number, now: number): void {
     this.cutT = now;
@@ -565,13 +708,14 @@ export class SpiritView {
   }
 }
 
-// ---------------------------------------------------------------- sacred lantern
+// sacred lantern
 export class LanternView {
   root = new THREE.Group();
   noteId = -1;
   cutT = -1;
   private body: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   private halo: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+
   constructor() {
     const prof: THREE.Vector2[] = [];
     for (let i = 0; i <= 16; i++) {
@@ -584,7 +728,12 @@ export class LanternView {
       geo,
       new THREE.ShaderMaterial({
         transparent: true,
-        uniforms: { uMap: { value: t.crest }, uBurn: { value: 0 }, uOpacity: { value: 1 }, uTime: common.uTime },
+        uniforms: {
+          uMap: { value: t.crest },
+          uBurn: { value: 0 },
+          uOpacity: { value: 1 },
+          uTime: common.uTime,
+        },
         vertexShader: /* glsl */ `varying vec2 vUv; varying vec3 vOP; void main(){ vUv = uv; vOP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
         fragmentShader: /* glsl */ `
           uniform sampler2D uMap; uniform float uBurn; uniform float uOpacity; uniform float uTime;
@@ -620,6 +769,7 @@ export class LanternView {
     this.root.add(this.halo, this.body);
     this.root.visible = false;
   }
+
   assign(n: LiveNote, r: number): void {
     this.noteId = n.id;
     this.cutT = -1;
@@ -629,6 +779,7 @@ export class LanternView {
     this.root.scale.setScalar(r * 1.25);
     this.root.visible = true;
   }
+
   update(now: number, op: number): void {
     const burn = this.cutT >= 0 ? Math.min(1, (now - this.cutT) / 0.6) : 0;
     this.body.material.uniforms.uBurn.value = burn;
@@ -637,18 +788,20 @@ export class LanternView {
     this.body.rotation.y = now * 0.6;
     this.root.rotation.z = Math.sin(now * 1.6 + this.noteId) * 0.12;
   }
+
   release(): void {
     this.noteId = -1;
     this.root.visible = false;
   }
 }
 
-// ---------------------------------------------------------------- golden koi
+// golden koi
 export class KoiView {
   root = new THREE.Group();
   noteId = -1;
   cutT = -1;
   private mat: THREE.ShaderMaterial;
+
   constructor() {
     const prof: THREE.Vector2[] = [];
     for (let i = 0; i <= 20; i++) {
@@ -704,12 +857,17 @@ export class KoiView {
           gl_FragColor = vec4(c, uOpacity);
         }`,
     });
-    this.root.add(new THREE.Mesh(body, this.mat), new THREE.Mesh(tail, this.mat), new THREE.Mesh(fin, this.mat));
+    this.root.add(
+      new THREE.Mesh(body, this.mat),
+      new THREE.Mesh(tail, this.mat),
+      new THREE.Mesh(fin, this.mat),
+    );
     const fin2 = new THREE.Mesh(fin, this.mat);
     fin2.scale.y = -1;
     this.root.add(fin2);
     this.root.visible = false;
   }
+
   assign(n: LiveNote, r: number): void {
     this.noteId = n.id;
     this.cutT = -1;
@@ -717,12 +875,14 @@ export class KoiView {
     this.mat.uniforms.uOpacity.value = 1;
     this.root.visible = true;
   }
+
   update(now: number): void {
     const k = this.cutT >= 0 ? Math.min(1, (now - this.cutT) / 0.5) : 0;
     this.mat.uniforms.uFlash.value = k > 0 ? 1 - k : 0;
     this.mat.uniforms.uOpacity.value = 1 - k;
     this.root.rotation.z = Math.sin(now * 3) * 0.12;
   }
+
   release(): void {
     this.noteId = -1;
     this.root.visible = false;
@@ -733,6 +893,7 @@ export class KoiView {
 export class ThreadView {
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   a = -1;
+
   constructor() {
     this.mesh = new THREE.Mesh(
       GEO.thread,

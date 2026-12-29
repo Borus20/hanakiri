@@ -79,16 +79,31 @@ function grow(seed: number, height: number, depth: number, spread: number): Grow
       const ang = (k / kids) * Math.PI * 2 + rng.next() * 1.2 + d;
       const outward = new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang));
       const tilt = d === 0 ? 0.55 + rng.next() * 0.2 : 0.35 + rng.next() * 0.3;
-      const nd = dd.clone().lerp(outward, tilt * spread * 0.75).normalize();
+      const nd = dd
+        .clone()
+        .lerp(outward, tilt * spread * 0.75)
+        .normalize();
       if (d >= 2) nd.y -= 0.12 * spread; // outer branches droop a little
       nd.normalize();
       if (nd.dot(up) < -0.2) nd.y = -0.2;
       nd.normalize();
-      branch(from, nd, len * (0.66 + rng.next() * 0.12) * (d === 0 ? spread * 0.9 : 1), r0 * 0.55 * (1 - at * 0.3), d + 1);
+      branch(
+        from,
+        nd,
+        len * (0.66 + rng.next() * 0.12) * (d === 0 ? spread * 0.9 : 1),
+        r0 * 0.55 * (1 - at * 0.3),
+        d + 1,
+      );
     }
   };
 
-  branch(new THREE.Vector3(0, -0.5, 0), new THREE.Vector3(0.05, 1, 0).normalize(), height * 0.42, height * 0.055, 0);
+  branch(
+    new THREE.Vector3(0, -0.5, 0),
+    new THREE.Vector3(0.05, 1, 0).normalize(),
+    height * 0.42,
+    height * 0.055,
+    0,
+  );
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
@@ -222,7 +237,13 @@ export function flowerTexture(): THREE.CanvasTexture {
 }
 
 /** Camera-facing flower cards scattered over the blossom puffs. */
-function flowerCards(clusters: { p: THREE.Vector3; s: number }[], scale: number, perCluster: number, seed: number, tex: THREE.Texture): THREE.Mesh {
+function flowerCards(
+  clusters: { p: THREE.Vector3; s: number }[],
+  scale: number,
+  perCluster: number,
+  seed: number,
+  tex: THREE.Texture,
+): THREE.Mesh {
   const rng = new Rng(seed);
   const base = new THREE.PlaneGeometry(1, 1);
   const g = new THREE.InstancedBufferGeometry();
@@ -236,7 +257,11 @@ function flowerCards(clusters: { p: THREE.Vector3; s: number }[], scale: number,
       const u = rng.next() * Math.PI * 2;
       const v = Math.acos(rng.next() * 2 - 1);
       const r = c.s * scale * (0.85 + rng.next() * 0.35);
-      offs.push(c.p.x + Math.sin(v) * Math.cos(u) * r, c.p.y + Math.cos(v) * r * 0.8, c.p.z + Math.sin(v) * Math.sin(u) * r);
+      offs.push(
+        c.p.x + Math.sin(v) * Math.cos(u) * r,
+        c.p.y + Math.cos(v) * r * 0.8,
+        c.p.z + Math.sin(v) * Math.sin(u) * r,
+      );
       data.push(0.16 + rng.next() * 0.16, rng.next() * 6.28, rng.next());
     }
   }
@@ -301,7 +326,14 @@ export interface Tree {
   canopy: THREE.Vector3[];
 }
 
-export function makeTree(opts: { seed: number; height: number; depth: number; spread: number; flowers: number; puffScale?: number }): Tree {
+export function makeTree(opts: {
+  seed: number;
+  height: number;
+  depth: number;
+  spread: number;
+  flowers: number;
+  puffScale?: number;
+}): Tree {
   sharedPuff ??= puffGeometry();
   sharedFlower ??= flowerTexture();
   const g = grow(opts.seed, opts.height, opts.depth, opts.spread);
@@ -316,7 +348,15 @@ export function makeTree(opts: { seed: number; height: number; depth: number; sp
     const n = 1 + (rng.next() < 0.45 ? 1 : 0);
     for (let i = 0; i < n; i++) {
       puffs.push({
-        p: c.p.clone().add(new THREE.Vector3((rng.next() - 0.5) * ps * 1.6, (rng.next() - 0.3) * ps * 0.9, (rng.next() - 0.5) * ps * 1.6)),
+        p: c.p
+          .clone()
+          .add(
+            new THREE.Vector3(
+              (rng.next() - 0.5) * ps * 1.6,
+              (rng.next() - 0.3) * ps * 0.9,
+              (rng.next() - 0.5) * ps * 1.6,
+            ),
+          ),
         s: c.s * ps * (0.75 + rng.next() * 0.5),
       });
     }

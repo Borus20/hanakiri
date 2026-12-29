@@ -4,8 +4,19 @@
  * Same seed -> same song and same spirits, which the daily run relies on.
  */
 import {
-  BEATS_PER_NIGHT, COUNT_IN, DIAGONALS_FROM, GOLDEN_MAX_PER_NIGHT, MIST_APPROACH, OMENS, OMEN_CHANCE, ENDLESS_FROM,
-  approachFor, nightSeconds, unlockedAt, type Kind, type Omen,
+  BEATS_PER_NIGHT,
+  COUNT_IN,
+  DIAGONALS_FROM,
+  GOLDEN_MAX_PER_NIGHT,
+  MIST_APPROACH,
+  OMENS,
+  OMEN_CHANCE,
+  ENDLESS_FROM,
+  approachFor,
+  nightSeconds,
+  unlockedAt,
+  type Kind,
+  type Omen,
 } from './data';
 import { Rng } from './rng';
 
@@ -67,20 +78,29 @@ export interface ChartOpts {
   koiBoost: boolean;
 }
 
-const deg = (scale: number[], root: number, i: number): number => root + 12 * Math.floor(i / scale.length) + scale[((i % scale.length) + scale.length) % scale.length];
+const deg = (scale: number[], root: number, i: number): number =>
+  root + 12 * Math.floor(i / scale.length) + scale[((i % scale.length) + scale.length) % scale.length];
 
 export function makeNight(o: ChartOpts): Night {
   const rng = new Rng(o.seed);
   const { level, bpm } = o;
   const beat = 60 / bpm;
-  const omen: Omen | null = o.allowOmen && level >= ENDLESS_FROM && rng.chance(OMEN_CHANCE) ? rng.pick(OMENS) : null;
+  const omen: Omen | null =
+    o.allowOmen && level >= ENDLESS_FROM && rng.chance(OMEN_CHANCE) ? rng.pick(OMENS) : null;
   const scaleDef = rng.pick(SCALES);
   const scale = scaleDef.steps;
   const root = 50 + rng.int(0, 7);
   const has = (k: Kind): boolean => level >= unlockedAt(k);
 
-  // ---- harmony: four-bar progression over scale degrees, voiced as open quartal chords
-  const progs = [[0, 3, 4, 0], [0, 2, 3, 4], [0, 4, 2, 3], [0, 3, 0, 4], [0, 1, 3, 4]];
+  // harmony: four-bar progression over scale degrees, voiced as open quartal chords
+  const progs = [
+    [0, 3, 4, 0],
+    [0, 2, 3, 4],
+    [0, 4, 2, 3],
+    [0, 3, 0, 4],
+    [0, 1, 3, 4],
+  ];
+
   const progA = rng.pick(progs);
   const progB = rng.pick(progs);
   const bars = BEATS_PER_NIGHT / 4;
@@ -90,13 +110,19 @@ export function makeNight(o: ChartOpts): Night {
     const section = Math.floor(b / 4);
     const p = section === 2 ? progB : progA;
     const d = p[b % 4];
-    chords.push([deg(scale, root, d), deg(scale, root, d + 2), deg(scale, root, d + 3), deg(scale, root, d + 5)]);
+    chords.push([
+      deg(scale, root, d),
+      deg(scale, root, d + 2),
+      deg(scale, root, d + 3),
+      deg(scale, root, d + 5),
+    ]);
     bass.push(deg(scale, root - 12, d));
   }
 
-  // ---- rhythm: 8 eighth-note slots per bar. Phrases of 2 bars repeat so the song is learnable.
+  // rhythm: 8 eighth-note slots per bar. Phrases of 2 bars repeat so the song is learnable.
   const onP = Math.min(0.92, 0.36 + level * 0.07); // night 1 is sparse, night 8 is full
   const offP = level < 4 ? 0 : Math.min(0.5, 0.12 + (level - 4) * 0.05);
+
   const phrase = (): number[] => {
     const r: number[] = [];
     for (let s = 0; s < 16; s++) {
@@ -110,6 +136,7 @@ export function makeNight(o: ChartOpts): Night {
     if (level <= 3) r[14] = 0;
     return r;
   };
+
   const pitchWalk = (n: number, start: number): number[] => {
     const out: number[] = [];
     let i = start;
@@ -120,21 +147,27 @@ export function makeNight(o: ChartOpts): Night {
     }
     return out;
   };
+
   const phrA = phrase();
   const phrB = phrase();
   const phrC = phrase();
   const pitchesA = pitchWalk(16, 7);
   const pitchesB = pitchWalk(16, 9);
   const pitchesC = pitchWalk(16, 6);
+
   // Song form per two-bar phrase: A A' A B | B' A C A''  (8 phrases = 16 bars)
   const form: { r: number[]; p: number[]; vary: boolean }[] = [
-    { r: phrA, p: pitchesA, vary: false }, { r: phrA, p: pitchesA, vary: true },
-    { r: phrB, p: pitchesB, vary: false }, { r: phrB, p: pitchesB, vary: true },
-    { r: phrC, p: pitchesC, vary: false }, { r: phrA, p: pitchesA, vary: true },
-    { r: phrC, p: pitchesC, vary: true }, { r: phrA, p: pitchesA, vary: false },
+    { r: phrA, p: pitchesA, vary: false },
+    { r: phrA, p: pitchesA, vary: true },
+    { r: phrB, p: pitchesB, vary: false },
+    { r: phrB, p: pitchesB, vary: true },
+    { r: phrC, p: pitchesC, vary: false },
+    { r: phrA, p: pitchesA, vary: true },
+    { r: phrC, p: pitchesC, vary: true },
+    { r: phrA, p: pitchesA, vary: false },
   ];
 
-  // ---- place notes
+  // place notes
   const notes: Note[] = [];
   let id = 0;
   let px = rng.next() * 1.2 - 0.6;
@@ -162,8 +195,14 @@ export function makeNight(o: ChartOpts): Night {
       const step = Math.max(0.28, Math.min(0.8, gap * 1.3));
       px += Math.cos(heading) * step;
       py += Math.sin(heading) * step * 0.8;
-      if (px < -0.85 || px > 0.85) { heading = Math.PI - heading; px = Math.max(-0.85, Math.min(0.85, px)); }
-      if (py < -0.7 || py > 0.7) { heading = -heading; py = Math.max(-0.7, Math.min(0.7, py)); }
+      if (px < -0.85 || px > 0.85) {
+        heading = Math.PI - heading;
+        px = Math.max(-0.85, Math.min(0.85, px));
+      }
+      if (py < -0.7 || py > 0.7) {
+        heading = -heading;
+        py = Math.max(-0.7, Math.min(0.7, py));
+      }
       let pIdx = ph.p[s];
       if (ph.vary && s >= 10) pIdx = Math.max(3, Math.min(12, pIdx + rng.pick([-1, 1, 2])));
       if (fi === form.length - 1 && s >= 12) pIdx = 7; // resolve home
@@ -185,18 +224,34 @@ export function makeNight(o: ChartOpts): Night {
         occupied.add(slot);
         continue;
       }
-      if (onBeat && r < twinP + oniP && !occupied.has(slot + 2) && slot + 2 < (BEATS_PER_NIGHT * 2)) {
+      if (onBeat && r < twinP + oniP && !occupied.has(slot + 2) && slot + 2 < BEATS_PER_NIGHT * 2) {
         occupied.add(slot + 1);
         occupied.add(slot + 2);
         occupied.add(slot);
-        notes.push({ id: id++, t, kind: 'oni', x: px, y: py, pitch: [pitch, deg(scale, root, pIdx + 5)], t2: slotT(slot + 2) });
+        notes.push({
+          id: id++,
+          t,
+          kind: 'oni',
+          x: px,
+          y: py,
+          pitch: [pitch, deg(scale, root, pIdx + 5)],
+          t2: slotT(slot + 2),
+        });
         continue;
       }
       occupied.add(slot);
       if (rng.chance(arrowP)) {
         const q = diag ? Math.PI / 4 : Math.PI / 2;
         const dir = Math.round(heading / q) * q;
-        notes.push({ id: id++, t, kind: 'arrow', x: px, y: py, pitch: [pitch], dir: Math.atan2(Math.sin(dir), Math.cos(dir)) });
+        notes.push({
+          id: id++,
+          t,
+          kind: 'arrow',
+          x: px,
+          y: py,
+          pitch: [pitch],
+          dir: Math.atan2(Math.sin(dir), Math.cos(dir)),
+        });
       } else if (rng.chance(ghostP)) {
         notes.push({ id: id++, t, kind: 'ghost', x: px, y: py, pitch: [pitch] });
       } else {
@@ -205,7 +260,7 @@ export function makeNight(o: ChartOpts): Night {
     }
   });
 
-  // ---- golden koi: swims through a quiet stretch; notes in its way are removed.
+  // golden koi: swims through a quiet stretch; notes in its way are removed.
   if (has('koi')) {
     let chance = omen === 'moon' ? 1 : 0.45;
     if (o.koiBoost) chance = Math.min(1, chance * 2);
@@ -222,20 +277,34 @@ export function makeNight(o: ChartOpts): Night {
         const end = n.t2 ?? n.t;
         if (end > t - dur / 2 - 0.25 && n.t < t + dur / 2 + 0.25) notes.splice(i, 1);
       }
-      notes.push({ id: id++, t, kind: 'koi', x: 0, y: rng.next() * 0.6 - 0.3, pitch: [deg(scale, root, 10), deg(scale, root, 12), deg(scale, root, 14)], dur, dir: rng.chance(0.5) ? 1 : -1 });
+      notes.push({
+        id: id++,
+        t,
+        kind: 'koi',
+        x: 0,
+        y: rng.next() * 0.6 - 0.3,
+        pitch: [deg(scale, root, 10), deg(scale, root, 12), deg(scale, root, 14)],
+        dur,
+        dir: rng.chance(0.5) ? 1 : -1,
+      });
     }
   }
   // A twin whose partner was removed becomes a plain wisp.
   const ids = new Set(notes.map((n) => n.id));
-  for (const n of notes) if (n.kind === 'twin' && (n.pair === undefined || !ids.has(n.pair))) { n.kind = 'wisp'; n.pair = undefined; }
+  for (const n of notes)
+    if (n.kind === 'twin' && (n.pair === undefined || !ids.has(n.pair))) {
+      n.kind = 'wisp';
+      n.pair = undefined;
+    }
 
-  // ---- sacred lanterns: drift through gaps, away from nearby spirits. Never cut them.
+  // sacred lanterns: drift through gaps, away from nearby spirits. Never cut them.
   if (has('lantern')) {
     const perBar = Math.min(0.5, 0.18 + level * 0.025);
     for (let b = 1; b < bars; b++) {
       if (!rng.chance(perBar)) continue;
       const t = (COUNT_IN + b * 4 + rng.int(0, 7) * 0.5 + 0.25) * beat;
-      if (notes.some((n) => Math.abs(n.t - t) < 0.22 || (n.t2 !== undefined && Math.abs(n.t2 - t) < 0.22))) continue;
+      if (notes.some((n) => Math.abs(n.t - t) < 0.22 || (n.t2 !== undefined && Math.abs(n.t2 - t) < 0.22)))
+        continue;
       const near = notes.filter((n) => Math.abs(n.t - t) < 1.2);
       let best = { x: 0, y: 0, d: -1 };
       for (let k = 0; k < 8; k++) {
@@ -252,8 +321,19 @@ export function makeNight(o: ChartOpts): Night {
   notes.sort((a, b) => a.t - b.t);
   const drums = level <= 2 ? 0 : level <= 4 ? 1 : level <= 8 ? 2 : 3;
   return {
-    index: o.index, level, bpm, beat, seconds: nightSeconds(bpm),
+    index: o.index,
+    level,
+    bpm,
+    beat,
+    seconds: nightSeconds(bpm),
     approach: approachFor(level) * (omen === 'mist' ? MIST_APPROACH : 1),
-    omen, root, scale, chords, bass, drums, notes, seed: o.seed,
+    omen,
+    root,
+    scale,
+    chords,
+    bass,
+    drums,
+    notes,
+    seed: o.seed,
   };
 }

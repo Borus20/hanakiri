@@ -1,10 +1,15 @@
 import { fmtNum, t, type Key } from '../i18n';
 
-export const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document): T => root.querySelector(sel) as T;
-export const $$ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document): T[] => [...root.querySelectorAll(sel)] as T[];
+export const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document): T =>
+  root.querySelector(sel) as T;
+export const $$ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document): T[] =>
+  [...root.querySelectorAll(sel)] as T[];
 
 export function esc(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  return s.replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
+  );
 }
 
 /** Translated + HTML-escaped. */
@@ -19,19 +24,31 @@ export function h(html: string): HTMLElement {
 }
 
 /** Animate a number counting up inside an element. */
-export function countUp(el: HTMLElement, to: number, ms = 900, fmt: (n: number) => string = (n) => fmtNum(n)): void {
+export function countUp(
+  el: HTMLElement,
+  to: number,
+  ms = 900,
+  fmt: (n: number) => string = (n) => fmtNum(n),
+): void {
   const start = performance.now();
+
   const step = (now: number): void => {
     const k = Math.min(1, (now - start) / ms);
     const e = 1 - Math.pow(1 - k, 3);
     el.textContent = fmt(Math.round(to * e));
     if (k < 1) requestAnimationFrame(step);
   };
+
   requestAnimationFrame(step);
 }
 
 /** Burst of sakura-petal confetti from a point (pure DOM/CSS, cleaned up after). */
-export function confetti(x: number, y: number, n = 60, colors = ['#ff8ac0', '#ffd6e8', '#ffffff', '#ffb3d1', '#ffd77a']): void {
+export function confetti(
+  x: number,
+  y: number,
+  n = 60,
+  colors = ['#ff8ac0', '#ffd6e8', '#ffffff', '#ffb3d1', '#ffd77a'],
+): void {
   const layer = document.getElementById('fx')!;
   for (let i = 0; i < n; i++) {
     const p = document.createElement('i');

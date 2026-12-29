@@ -15,7 +15,13 @@ vec3 safe(vec3 c){
 }`;
 
 function pass(frag: string, uniforms: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false });
+  return new THREE.ShaderMaterial({
+    vertexShader: VERT,
+    fragmentShader: frag,
+    uniforms,
+    depthTest: false,
+    depthWrite: false,
+  });
 }
 
 export interface PostSettings {
@@ -92,7 +98,12 @@ export class Post {
         c /= 12.0;
         gl_FragColor = vec4(c + texture2D(tPrev, vUv).rgb * uMix, 1.0);
       }`,
-      { tSrc: { value: null }, tPrev: { value: null }, uTexel: { value: new THREE.Vector2() }, uMix: { value: 1 } },
+      {
+        tSrc: { value: null },
+        tPrev: { value: null },
+        uTexel: { value: new THREE.Vector2() },
+        uMix: { value: 1 },
+      },
     );
     const DEPTH = /* glsl */ `
       uniform sampler2D tDepth; uniform float uNear; uniform float uFar; uniform float uFocus; uniform float uAperture;
@@ -129,8 +140,14 @@ export class Post {
         gl_FragColor = vec4(acc / wsum, c0);
       }`,
       {
-        tSrc: { value: null }, tDepth: { value: null }, uTexel: { value: new THREE.Vector2() }, uRadius: { value: 9 },
-        uNear: { value: 0.1 }, uFar: { value: 1000 }, uFocus: { value: 5.5 }, uAperture: { value: 3.2 },
+        tSrc: { value: null },
+        tDepth: { value: null },
+        uTexel: { value: new THREE.Vector2() },
+        uRadius: { value: 9 },
+        uNear: { value: 0.1 },
+        uFar: { value: 1000 },
+        uFocus: { value: 5.5 },
+        uAperture: { value: 3.2 },
       },
     );
     this.final = pass(
@@ -176,11 +193,21 @@ export class Post {
         gl_FragColor = vec4(col, 1.0);
       }`,
       {
-        tScene: { value: null }, tBloom: { value: null }, tDof: { value: null },
-        uBloom: { value: 0.6 }, uUseBloom: { value: 1 }, uUseDof: { value: 1 },
-        uExposure: { value: 1.0 }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) },
-        uFlash: { value: 0 }, uFlashCol: { value: new THREE.Color('#ffd6ea') }, uHurt: { value: 0 },
-        uVignette: { value: 0.45 }, uAberration: { value: 0.012 }, uSat: { value: 1.05 },
+        tScene: { value: null },
+        tBloom: { value: null },
+        tDof: { value: null },
+        uBloom: { value: 0.6 },
+        uUseBloom: { value: 1 },
+        uUseDof: { value: 1 },
+        uExposure: { value: 1.0 },
+        uTime: { value: 0 },
+        uRes: { value: new THREE.Vector2(1, 1) },
+        uFlash: { value: 0 },
+        uFlashCol: { value: new THREE.Color('#ffd6ea') },
+        uHurt: { value: 0 },
+        uVignette: { value: 0.45 },
+        uAberration: { value: 0.012 },
+        uSat: { value: 1.05 },
       },
     );
   }
@@ -200,7 +227,14 @@ export class Post {
       depthTexture: depth,
       depthBuffer: true,
     });
-    const opt = { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+
+    const opt = {
+      type: THREE.HalfFloatType,
+      depthBuffer: false,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+    };
+
     this.mips = [];
     this.ups = [];
     let mw = this.w >> 1;

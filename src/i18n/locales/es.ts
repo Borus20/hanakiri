@@ -141,9 +141,11 @@ export const es: Dict = {
   from_night: 'desde la noche {n}',
 
   g_goal_t: 'La arboleda',
-  g_goal: 'Cada noche de primavera los Kagebana, espíritus de sombra, salen del cerezo milenario para robar su luz. Córtalos al ritmo de la canción nocturna y mantén vivas las flores.',
+  g_goal:
+    'Cada noche de primavera los Kagebana, espíritus de sombra, salen del cerezo milenario para robar su luz. Córtalos al ritmo de la canción nocturna y mantén vivas las flores.',
   g_cut_t: 'Cortar',
-  g_cut: 'Cada espíritu vuela a su sitio con un anillo que se encoge. Desliza a través (o tócalo) cuando el anillo lo toque. Cada corte toca la nota del espíritu en la melodía. Solo se pueden cortar al llegar a su sitio.',
+  g_cut:
+    'Cada espíritu vuela a su sitio con un anillo que se encoge. Desliza a través (o tócalo) cuando el anillo lo toque. Cada corte toca la nota del espíritu en la melodía. Solo se pueden cortar al llegar a su sitio.',
   g_base: 'Puntos',
   g_spirits_t: 'Espíritus',
   g_score_t: 'Puntuación',
@@ -151,19 +153,24 @@ export const es: Dict = {
   g_arrow: 'Máscara flecha cortada en su dirección: +{pct}%.',
   g_twin: 'Ambos gemelos de un trazo: +{n} cada uno.',
   g_koi: 'Koi dorado: {n}, por el multiplicador.',
-  g_storm: 'Perfecto llena la barra de tormenta {p}, Genial {g}. Al llenarse, una tormenta de flores duplica (×{x}) cada punto durante {beats} tiempos.',
+  g_storm:
+    'Perfecto llena la barra de tormenta {p}, Genial {g}. Al llenarse, una tormenta de flores duplica (×{x}) cada punto durante {beats} tiempos.',
   g_petals_t: 'Pétalos',
-  g_petals: 'Tienes {n} pétalos. Un espíritu que pasa, o un farol sagrado cortado, cuesta uno. Si los pierdes todos, se acaba la partida.',
+  g_petals:
+    'Tienes {n} pétalos. Un espíritu que pasa, o un farol sagrado cortado, cuesta uno. Si los pierdes todos, se acaba la partida.',
   g_regrow: 'Cada {n} de combo vuelve a crecer un pétalo.',
   g_wrong: 'Cortar una máscara flecha al revés rompe el combo pero no cuesta pétalo.',
   g_nights_t: 'Noches',
-  g_nights: 'Una noche es una canción de {beats} tiempos. La primera va a {bpm} BPM; cada noche suma {step} BPM, hasta {max}. Los nuevos espíritus llegan en las noches indicadas arriba.',
+  g_nights:
+    'Una noche es una canción de {beats} tiempos. La primera va a {bpm} BPM; cada noche suma {step} BPM, hasta {max}. Los nuevos espíritus llegan en las noches indicadas arriba.',
   g_charms_t: 'Amuletos',
-  g_charms: 'Tras cada noche elige uno de tres amuletos. Duran toda la partida. La tinta de ciruelo es la única que suma puntos (+{ink}%). Se desbloquean más al llegar a noches avanzadas.',
+  g_charms:
+    'Tras cada noche elige uno de tres amuletos. Duran toda la partida. La tinta de ciruelo es la única que suma puntos (+{ink}%). Se desbloquean más al llegar a noches avanzadas.',
   g_omens_t: 'Presagios',
   g_omens: 'Desde la noche {n}, una noche puede traer un presagio:',
   g_daily_t: 'Diario',
-  g_daily: 'Una partida de {n} noches con todos los espíritus: las mismas canciones, espíritus y amuletos para todos el mismo día. Juega cada día para mantener la racha y comparte la tarjeta.',
+  g_daily:
+    'Una partida de {n} noches con todos los espíritus: las mismas canciones, espíritus y amuletos para todos el mismo día. Juega cada día para mantener la racha y comparte la tarjeta.',
   g_controls_t: 'Controles',
   k_mouse: 'Táctil / ratón',
   k_swipe: 'Desliza o arrastra a través de un espíritu; tocar también vale (no para flechas)',

@@ -75,11 +75,13 @@ export function makeSky(): THREE.Mesh {
 /** Layered mountain ridges, painted as silhouettes fading into the haze. */
 export function makeMountains(): THREE.Group {
   const g = new THREE.Group();
+
   const layers = [
     { z: -330, w: 1400, h: 120, y: -6, seed: 1.3, shade: 0.55 },
     { z: -240, w: 1000, h: 70, y: -4, seed: 7.9, shade: 0.4 },
     { z: -165, w: 700, h: 42, y: -3, seed: 4.2, shade: 0.28 },
   ];
+
   for (const L of layers) {
     const m = new THREE.ShaderMaterial({
       transparent: true,
@@ -220,7 +222,14 @@ export function makePond(): THREE.Mesh {
 /** A vermilion shrine gate with upturned top beam. */
 export function makeGate(scale = 1): THREE.Group {
   const g = new THREE.Group();
-  const red = litMaterial({ color: '#c8243a', emissive: '#ff3a4a', emissiveAmt: 0.06, wrap: 0.4, rim: 0.35, rimColor: '#ff8aa0' });
+  const red = litMaterial({
+    color: '#c8243a',
+    emissive: '#ff3a4a',
+    emissiveAmt: 0.06,
+    wrap: 0.4,
+    rim: 0.35,
+    rimColor: '#ff8aa0',
+  });
   const black = litMaterial({ color: '#1a1418', wrap: 0.3, rim: 0.2 });
   const W = 3.4;
   const H = 5.6;
@@ -268,11 +277,13 @@ export function makeStoneLantern(): { group: THREE.Group; light: THREE.Vector3 }
   const g = new THREE.Group();
   const stone = litMaterial({ color: '#6d6472', wrap: 0.35, rim: 0.2, rimColor: '#ffc8a0' });
   const fire = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb36b').multiplyScalar(5) });
+
   const add = (geo: THREE.BufferGeometry, y: number, mat: THREE.Material = stone): void => {
     const m = new THREE.Mesh(geo, mat);
     m.position.y = y;
     g.add(m);
   };
+
   add(new THREE.CylinderGeometry(0.42, 0.5, 0.2, 6), 0.1);
   add(new THREE.CylinderGeometry(0.13, 0.17, 0.9, 8), 0.65);
   add(new THREE.CylinderGeometry(0.36, 0.3, 0.16, 6), 1.15);
